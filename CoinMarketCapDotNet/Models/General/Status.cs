@@ -21,5 +21,9 @@ namespace CoinMarketCapDotNet.Models.General
         public int CreditCount { get; set; }
         [JsonPropertyName("notice")]
         public string? Notice { get; set; }
+
+        /// <summary>Total number of results available for the request. Only returned by some list endpoints.</summary>
+        [JsonPropertyName("total_count")]
+        public int? TotalCount { get; set; }
     }
 }

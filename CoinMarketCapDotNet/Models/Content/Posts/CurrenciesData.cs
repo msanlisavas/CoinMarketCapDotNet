@@ -12,5 +12,8 @@ namespace CoinMarketCapDotNet.Models.Content.Posts
 
         [JsonPropertyName("slug")]
         public string? Slug { get; set; }
+
+        [JsonPropertyName("assetType")]
+        public string? AssetType { get; set; }
     }
 }

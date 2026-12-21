@@ -1,0 +1,59 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "name": "Bitcoin",
+   "symbol": "BTC",
+   "slug": "bitcoin",
+   "quotes": [
+    {
+     "symbol": "USD",
+     "price": 44774.701852232916,
+     "market_cap": 900863643164.2874,
+     "volume_24h": 21904092636.761833,
+     "percent_change_24h": -3.938803278971,
+     "last_updated": "2026-12-21T21:31:04.000Z"
+    },
+    {
+     "symbol": "EUR",
+     "price": 41853.33165518218,
+     "market_cap": 842085893902.3912,
+     "volume_24h": 20474938208.583694,
+     "percent_change_24h": -3.938803278971,
+     "last_updated": "2026-12-21T21:31:04.000Z"
+    }
+   ]
+  },
+  {
+   "id": 1027,
+   "name": "Ethereum",
+   "symbol": "ETH",
+   "slug": "ethereum",
+   "quotes": [
+    {
+     "symbol": "USD",
+     "price": 1472.0520024252571,
+     "market_cap": 180066268515.7616,
+     "volume_24h": 8762615317.57925,
+     "percent_change_24h": -4.867423720635,
+     "last_updated": "2026-12-21T21:31:04.000Z"
+    },
+    {
+     "symbol": "EUR",
+     "price": 1376.0064974750203,
+     "market_cap": 168317664760.1824,
+     "volume_24h": 8190889718.568483,
+     "percent_change_24h": -4.867423720635,
+     "last_updated": "2026-12-21T21:31:04.000Z"
+    }
+   ]
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:32:01.255Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 3,
+  "credit_count": 2
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "data": {
+  "id": 1,
+  "n": "Ethereum",
+  "uf": "https://etherscan.io/token/%s",
+  "dn": "Ethereum",
+  "txuf": "https://etherscan.io/tx/%s",
+  "v": true,
+  "p": false,
+  "addrUrl": "https://etherscan.io/address/%s",
+  "chId": 1,
+  "puf": "https://etherscan.io/address/%s",
+  "wcId": 2396,
+  "hl": 0,
+  "pltA": "ETH",
+  "na": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "cid": 1027
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:04.450Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 180,
+  "credit_count": 1
+ }
+}

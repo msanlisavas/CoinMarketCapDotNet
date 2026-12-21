@@ -1,0 +1,67 @@
+{
+ "data": [
+  {
+   "tags": [
+    {
+     "slug": "mineable",
+     "name": "Mineable",
+     "category": "OTHERS"
+    },
+    {
+     "slug": "pow",
+     "name": "PoW",
+     "category": "ALGORITHM"
+    }
+   ],
+   "id": 1,
+   "name": "Bitcoin",
+   "symbol": "BTC",
+   "slug": "bitcoin",
+   "is_active": 1,
+   "infinite_supply": false,
+   "is_fiat": 0,
+   "circulating_supply": 20119925,
+   "total_supply": 20119925,
+   "max_supply": 21000000,
+   "date_added": "2010-07-13T00:00:00.000Z",
+   "num_market_pairs": 12817,
+   "cmc_rank": 1,
+   "last_updated": "2026-12-21T21:31:57.024Z",
+   "tvl_ratio": null,
+   "platform": null,
+   "self_reported_circulating_supply": null,
+   "self_reported_market_cap": null,
+   "minted_market_cap": 900863643164.29,
+   "quote": [
+    {
+     "id": 2781,
+     "symbol": "USD",
+     "price": 44774.701852232916,
+     "volume_24h": 21904092636.761833,
+     "volume_change_24h": 45.229890155836,
+     "cex_volume_24h": 21878655601.703056,
+     "dex_volume_24h": 25437035.05877182,
+     "percent_change_1h": 0.437311380715,
+     "percent_change_24h": -3.938803278971,
+     "percent_change_7d": -3.503375788634,
+     "percent_change_30d": -25.72944919425,
+     "percent_change_60d": -45.026599936539,
+     "percent_change_90d": -48.088105350115,
+     "market_cap": 900863643164.2874,
+     "market_cap_dominance": 54.0668,
+     "fully_diluted_market_cap": 940268738896.89,
+     "minted_market_cap": 900863643164.29,
+     "tvl": null,
+     "last_updated": "2026-12-21T21:31:04.000Z"
+    }
+   ]
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:32:01.238Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 3,
+  "credit_count": 1
+ }
+}

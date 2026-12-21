@@ -76,5 +76,14 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.Quotes.Latest
 
         [JsonPropertyName("quote")]
         public List<QuoteData>? Quote { get; set; }
+
+        [JsonPropertyName("is_market_cap_included_in_calc")]
+        public int? IsMarketCapIncludedInCalc { get; set; }
+
+        [JsonPropertyName("unlocked_circulating_supply")]
+        public double? UnlockedCirculatingSupply { get; set; }
+
+        [JsonPropertyName("unlocked_market_cap")]
+        public double? UnlockedMarketCap { get; set; }
     }
 }

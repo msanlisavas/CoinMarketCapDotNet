@@ -25,7 +25,7 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.Airdrops
         public DateTime? EndDate { get; set; }
 
         [JsonPropertyName("total_prize")]
-        public int? TotalPrize { get; set; }
+        public decimal? TotalPrize { get; set; }
 
         [JsonPropertyName("winner_count")]
         public int? WinnerCount { get; set; }

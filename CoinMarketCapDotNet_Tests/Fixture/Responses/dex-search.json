@@ -1,0 +1,67 @@
+{
+ "data": {
+  "total": 3,
+  "tks": [
+   {
+    "pltId": 1,
+    "plt": "Ethereum",
+    "plti": 1027,
+    "n": "Pepe",
+    "s": "PEPE",
+    "addr": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+    "pt": "1681483895000",
+    "lt": "1794012179000",
+    "w": "https://www.pepe.vip/",
+    "x": "https://twitter.com/pepecoineth",
+    "l": "https://s2.coinmarketcap.com/static/img/coins/64x64/24478.png",
+    "pu": "0.000003851169647799734141104095194571",
+    "pc24h": -0.049,
+    "dec": 18,
+    "tsup": "420689899644005.296947347711844012",
+    "fpt": "1740319775000",
+    "fpct": "1681492871000",
+    "v24h": 755275.9750609074,
+    "mc": 1620148172.6449094,
+    "liq": 25502177.340378772,
+    "ts": "1797887783000",
+    "lf": 1,
+    "cid": 24478,
+    "ut24h": "262",
+    "ecs": 0
+   },
+   {
+    "pltId": 16,
+    "plt": "Solana",
+    "plti": 5426,
+    "n": "Pepe",
+    "s": "PEPE",
+    "addr": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m",
+    "pt": "1789603233000",
+    "lt": "1796140043000",
+    "w": "https://www.pepe.vip/",
+    "x": "https://twitter.com/pepecoineth",
+    "l": "https://s2.coinmarketcap.com/static/img/coins/64x64/24478.png",
+    "pu": "0.000003867871500063085949839617405527",
+    "pc24h": -0.037,
+    "dec": 4,
+    "tsup": "250973985162.5935",
+    "fpt": "1789700202000",
+    "fpct": "1789700013000",
+    "v24h": 207305.60023522063,
+    "mc": 970735.1244676512,
+    "liq": 166826.64649460898,
+    "ts": "1797887796000",
+    "lf": 1,
+    "cid": 24478,
+    "ut24h": "1650"
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:03.621Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 182,
+  "credit_count": 1
+ }
+}

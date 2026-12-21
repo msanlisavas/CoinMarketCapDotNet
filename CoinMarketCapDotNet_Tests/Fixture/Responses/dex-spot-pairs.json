@@ -1,0 +1,79 @@
+{
+ "data": [
+  {
+   "quote": [
+    {
+     "convert_id": "2781",
+     "price": 44807.85773255841,
+     "price_by_quote_asset": 30.42757105596863,
+     "last_updated": "2026-12-21T21:14:59.000Z",
+     "volume_24h": 19512388.71470221,
+     "percent_change_price_1h": 0.0009,
+     "percent_change_price_24h": -0.0412,
+     "liquidity": 29527770.750046864,
+     "fully_diluted_value": 5264234271.848728
+    }
+   ],
+   "scroll_id": "MTAw",
+   "contract_address": "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+   "name": "WBTC/WETH",
+   "base_asset_id": null,
+   "base_asset_ucid": "3717",
+   "base_asset_name": "Wrapped BTC",
+   "base_asset_symbol": "WBTC",
+   "base_asset_contract_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "quote_asset_id": null,
+   "quote_asset_ucid": "2396",
+   "quote_asset_name": "Wrapped Ether",
+   "quote_asset_symbol": "WETH",
+   "quote_asset_contract_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "dex_id": "1348",
+   "dex_slug": "uniswap-v3",
+   "network_id": "1",
+   "network_slug": "Ethereum",
+   "last_updated": "2026-12-21T21:14:59.000Z",
+   "created_at": null
+  },
+  {
+   "quote": [
+    {
+     "convert_id": "2781",
+     "price": 0.9971469475628069,
+     "price_by_quote_asset": 0.000677130332391751,
+     "last_updated": "2026-12-21T21:14:23.000Z",
+     "volume_24h": 17796478.1885986,
+     "percent_change_price_1h": -0.0006,
+     "percent_change_price_24h": -0.0003,
+     "liquidity": 69594027.42087834,
+     "fully_diluted_value": 46347605566.65795
+    }
+   ],
+   "scroll_id": "MTAw",
+   "contract_address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+   "name": "USDC/WETH",
+   "base_asset_id": null,
+   "base_asset_ucid": "3408",
+   "base_asset_name": "USD Coin",
+   "base_asset_symbol": "USDC",
+   "base_asset_contract_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "quote_asset_id": null,
+   "quote_asset_ucid": "2396",
+   "quote_asset_name": "Wrapped Ether",
+   "quote_asset_symbol": "WETH",
+   "quote_asset_contract_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "dex_id": "1348",
+   "dex_slug": "uniswap-v3",
+   "network_id": "1",
+   "network_slug": "Ethereum",
+   "last_updated": "2026-12-21T21:14:23.000Z",
+   "created_at": null
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:03.084Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 520,
+  "credit_count": 1
+ }
+}

@@ -51,5 +51,27 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.Listing
 
         [JsonPropertyName("quote")]
         public Dictionary<string, QuoteData>? Quote { get; set; }
+
+        [JsonPropertyName("is_active")]
+        [JsonConverter(typeof(NumericBoolConverter))]
+        public bool? IsActive { get; set; }
+
+        [JsonPropertyName("is_fiat")]
+        public int? IsFiat { get; set; }
+
+        [JsonPropertyName("self_reported_circulating_supply")]
+        public decimal? SelfReportedCirculatingSupply { get; set; }
+
+        [JsonPropertyName("self_reported_market_cap")]
+        public decimal? SelfReportedMarketCap { get; set; }
+
+        [JsonPropertyName("market_cap_by_total_supply")]
+        public decimal? MarketCapByTotalSupply { get; set; }
+
+        [JsonPropertyName("tvl_ratio")]
+        public double? TvlRatio { get; set; }
+
+        [JsonPropertyName("minted_market_cap")]
+        public double? MintedMarketCap { get; set; }
     }
 }

@@ -1,0 +1,76 @@
+{
+ "data": {
+  "swaps": [
+   {
+    "ts": "1797887867000",
+    "tp": "sell",
+    "t0a": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "t1a": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+    "t0s": "USDT",
+    "t1s": "USDS",
+    "eid": 11955,
+    "en": "Uniswap v4 (Ethereum)",
+    "f": "0x000000000004444c5dc75cb358380d2e3de08a90",
+    "a0": 46041.750785,
+    "a1": 46000,
+    "t0pu": 0.9988769289299796,
+    "t1pu": 0.9997835353626148,
+    "q": 0.9990931972766421,
+    "v": 45990.042626680275,
+    "qi": 0,
+    "ma": "0x741e846c67145952b9898989a26d1c3a45398447",
+    "ex": false,
+    "txtp": 0,
+    "tx": "0x1223576c71a34164fb1e59cbb049a9295920df213c2a91e65d4f2103541aad7c",
+    "h": "26681397",
+    "txId": "115",
+    "lgid": "447",
+    "t0t": true,
+    "t1t": true,
+    "tags": [
+     {
+      "name": "large_sell_txn",
+      "value": 1
+     }
+    ],
+    "t0pt": "reduce",
+    "t1pt": "add"
+   },
+   {
+    "ts": "1797887867000",
+    "tp": "buy",
+    "t0a": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "t1a": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "t0s": "USDT",
+    "t1s": "WETH",
+    "f": "0xf4fd2e6c5b60c5b365cd1b96dd6245e6d60414c2",
+    "a0": 331.998754,
+    "a1": 0.2247335400623047,
+    "t0pu": 0.9971240069365506,
+    "t1pu": 1473.0508307511382,
+    "q": 0.0006769108,
+    "v": 331.0439278864221,
+    "qi": 1,
+    "ma": "0xbc6f77021273339db14c65c084fbed92ac5f9e82",
+    "ex": false,
+    "txtp": 0,
+    "tx": "0x83837f4eb0334007030dd408bb1c9c02e9236391aef747d6353682809f254369",
+    "h": "26681397",
+    "txId": "30",
+    "lgid": "194",
+    "t0t": false,
+    "t1t": false,
+    "t0pt": "add",
+    "t1pt": "reduce"
+   }
+  ],
+  "lastId": "AVd6RTNPVGM0T0RjNE5qY3dNREFzTWpZMk9ERXpPVGNzTkN3eE5EY3NOalEwTlRrNU9EVXlPVEpk"
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:04.194Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 251,
+  "credit_count": 1
+ }
+}

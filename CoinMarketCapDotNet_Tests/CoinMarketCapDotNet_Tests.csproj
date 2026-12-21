@@ -22,4 +22,8 @@
     <ProjectReference Include="..\CoinMarketCapDotNet\CoinMarketCapDotNet.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Fixture\Responses\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

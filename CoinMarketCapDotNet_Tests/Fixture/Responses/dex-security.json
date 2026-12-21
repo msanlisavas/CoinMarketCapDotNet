@@ -1,0 +1,52 @@
+{
+ "data": [
+  {
+   "platformName": "Ethereum",
+   "platformId": 1,
+   "tokenContractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "securityLevel": "safe",
+   "categoryLevel": "safe",
+   "extra": {
+    "buyTax": "0",
+    "sellTax": "0",
+    "source": "BINANCE"
+   },
+   "securityItems": [
+    {
+     "code": "Whitelist Restrictions Not Found",
+     "riskCode": "whitelist_function",
+     "riskyLevel": "g",
+     "isHit": false,
+     "order": 1,
+     "des": "Whitelist restrictions allow the contract to restrict users' transactions by excluding their address from the whitelist.",
+     "groupId": "CONTRACT_RISK"
+    },
+    {
+     "code": "Cooling-Off Restrictions Not Found",
+     "riskCode": "cooldown_function",
+     "riskyLevel": "g",
+     "isHit": false,
+     "order": 2,
+     "des": "Cooling-off period means that users may not be able to buy or sell the token in a certain period of time.",
+     "groupId": "CONTRACT_RISK"
+    }
+   ],
+   "evmDisplay": {
+    "honeypotStatus": "Unknown",
+    "unverifiedContractStatus": "No",
+    "rugPullStatus": "Unknown",
+    "fakeTokenStatus": "Unknown"
+   },
+   "tags": [
+    "STABLE_COIN"
+   ]
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:03.873Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 184,
+  "credit_count": 1
+ }
+}

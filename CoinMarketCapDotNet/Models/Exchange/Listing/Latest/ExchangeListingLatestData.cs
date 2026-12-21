@@ -30,6 +30,7 @@ namespace CoinMarketCapDotNet.Models.Exchange.Listing.Latest
         [JsonPropertyName("quote")]
         public Dictionary<string, ExchangeQuoteData>? Quote { get; set; }
 
-
+        [JsonPropertyName("num_coins")]
+        public int? NumCoins { get; set; }
     }
 }

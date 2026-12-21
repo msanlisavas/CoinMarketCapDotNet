@@ -15,5 +15,14 @@ namespace CoinMarketCapDotNet.Models.Index
 
         [JsonPropertyName("weight")]
         public double? Weight { get; set; }
+
+        [JsonPropertyName("url")]
+        public string? Url { get; set; }
+
+        [JsonPropertyName("priceUsd")]
+        public double? PriceUsd { get; set; }
+
+        [JsonPropertyName("units")]
+        public double? Units { get; set; }
     }
 }

@@ -1,0 +1,44 @@
+{
+ "data": [
+  {
+   "quote": [
+    {
+     "convert_id": "2781",
+     "price": 0.9984858174051449,
+     "price_by_quote_asset": 0.000677835276665909,
+     "last_updated": "2026-12-21T21:17:44.955Z",
+     "volume_24h": 16368503.154623229,
+     "percent_change_price_1h": -0.0023,
+     "percent_change_price_24h": -0.002,
+     "liquidity": 55015299.41237486,
+     "fully_diluted_value": 46409836526.20653
+    }
+   ],
+   "contract_address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+   "name": "USDC/WETH",
+   "base_asset_id": null,
+   "base_asset_ucid": "3408",
+   "base_asset_name": "USD Coin",
+   "base_asset_symbol": "USDC",
+   "base_asset_contract_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "quote_asset_id": null,
+   "quote_asset_ucid": "2396",
+   "quote_asset_name": "Wrapped Ether",
+   "quote_asset_symbol": "WETH",
+   "quote_asset_contract_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "dex_id": "1348",
+   "dex_slug": "uniswap-v3",
+   "network_id": "1",
+   "network_slug": "Ethereum",
+   "last_updated": "2026-12-21T21:17:35.000Z",
+   "created_at": null
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:03.033Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 339,
+  "credit_count": 1
+ }
+}

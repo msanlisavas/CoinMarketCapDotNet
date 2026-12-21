@@ -40,5 +40,11 @@ namespace CoinMarketCapDotNet.Models.Exchange.Listing.Latest
 
         [JsonPropertyName("spot_volume_usd")]
         public double? SpotVolumeUsd { get; set; }
+
+        [JsonPropertyName("spot_volume")]
+        public double? SpotVolume { get; set; }
+
+        [JsonPropertyName("derivative_volume_usd")]
+        public double? DerivativeVolumeUsd { get; set; }
     }
 }

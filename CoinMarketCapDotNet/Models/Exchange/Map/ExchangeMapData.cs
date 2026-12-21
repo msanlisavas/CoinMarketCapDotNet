@@ -26,5 +26,13 @@ namespace CoinMarketCapDotNet.Models.Exchange.Map
 
         [JsonPropertyName("last_historical_data")]
         public DateTime? LastHistoricalData { get; set; }
+
+        [JsonPropertyName("is_listed")]
+        [JsonConverter(typeof(NumericBoolConverter))]
+        public bool? IsListed { get; set; }
+
+        [JsonPropertyName("is_redistributable")]
+        [JsonConverter(typeof(NumericBoolConverter))]
+        public bool? IsRedistributable { get; set; }
     }
 }

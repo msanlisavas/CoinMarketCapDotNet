@@ -1,0 +1,38 @@
+{
+ "data": [
+  {
+   "id": "6051a82066fc1b42617d6dc0",
+   "name": "Filesharing",
+   "title": "Filesharing",
+   "description": "The File-sharing category includes decentralized protocols enabling peer-to-peer file sharing and distribution over blockchain networks, providing censorship-re",
+   "volume": 106781138.52775504,
+   "num_tokens": 51,
+   "avg_price_change": -1.7451987062142285,
+   "market_cap": 1248202817.2092292,
+   "market_cap_change": -1.515673693338,
+   "volume_change": -3.066981474184,
+   "last_updated": "2021-11-10T10:35:12.354Z"
+  },
+  {
+   "id": "605e2d3ed41eae1066535f7d",
+   "name": "Winklevoss Capital Portfolio",
+   "title": "Winklevoss Capital Portfolio",
+   "description": "The Winklevoss Capital Portfolio category tracks tokens that have received investment from Winklevoss Capital, the investment firm of Bitcoin pioneers and Gemin",
+   "volume": 30975130832.73324,
+   "num_tokens": 6,
+   "avg_price_change": -4.113286629849925,
+   "market_cap": 1094172280756.1769,
+   "market_cap_change": -4.00886918104,
+   "volume_change": 41.08255284755,
+   "last_updated": "2021-11-10T17:49:59.639Z"
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:01.254Z",
+  "error_code": 0,
+  "error_message": null,
+  "elapsed": 1,
+  "credit_count": 1,
+  "notice": null
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "data": {
+  "1": {
+   "id": 1,
+   "name": "Bitcoin",
+   "symbol": "BTC",
+   "category": "coin",
+   "description": "Bitcoin (BTC) is a cryptocurrency launched in 2010. Users are able to generate BTC through the process of mining. Bitcoin has a current supply of 20,119,925. Th",
+   "slug": "bitcoin",
+   "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+   "subreddit": "bitcoin",
+   "notice": "",
+   "tags": [
+    "mineable",
+    "pow"
+   ],
+   "tag-names": [
+    "Mineable",
+    "PoW"
+   ],
+   "tag-groups": [
+    "OTHERS",
+    "ALGORITHM"
+   ],
+   "urls": {
+    "website": [
+     "https://bitcoin.org/"
+    ],
+    "twitter": [],
+    "message_board": [
+     "https://bitcointalk.org"
+    ],
+    "chat": [],
+    "facebook": [],
+    "explorer": [
+     "https://blockchain.info/",
+     "https://live.blockcypher.com/btc/"
+    ],
+    "reddit": [
+     "https://reddit.com/r/bitcoin"
+    ],
+    "technical_doc": [
+     "https://bitcoin.org/bitcoin.pdf"
+    ],
+    "source_code": [
+     "https://github.com/bitcoin/bitcoin"
+    ],
+    "announcement": []
+   },
+   "platform": {
+    "id": "1",
+    "name": "Bitcoin",
+    "symbol": "BTC",
+    "slug": "bitcoin"
+   },
+   "date_added": "2010-07-13T00:00:00.000Z",
+   "twitter_username": "",
+   "is_hidden": 0,
+   "date_launched": "2010-07-13T00:00:00.000Z",
+   "infinite_supply": false
+  }
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:01.260Z",
+  "error_code": 0,
+  "error_message": null,
+  "elapsed": 6,
+  "credit_count": 1,
+  "notice": null
+ }
+}

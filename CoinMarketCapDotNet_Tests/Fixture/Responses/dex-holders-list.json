@@ -1,0 +1,63 @@
+{
+ "data": {
+  "holders": [
+   {
+    "blockHeight": "26587962",
+    "firstActiveTime": "1562684042",
+    "price": "0.9988954255607964",
+    "walletAddress": "0xf977814e90da44bfa03b6295a0616a897441acec",
+    "tokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "platformId": 1,
+    "percent": "18.8874188900",
+    "balance": "15163048323.842982000000000000000000000000000000",
+    "totalSupply": "80281209491.787546",
+    "publicName": "Binance: Hot Wallet 20",
+    "tags": "{\"tag_whale\":1,\"tag_smart_contract\":0}",
+    "addressExplorerUrl": "https://etherscan.io/address/%s",
+    "symbol": "ETH",
+    "nativeBalance": "541971.067745002906484863",
+    "fundingSource": "0x030e37ddd7df1b43db172b23916d523f1599c6cb",
+    "fundingTime": "1562683760",
+    "spotOpenTs": "1686975755",
+    "spotClearanceTs": "0",
+    "tokenLogo": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+    "tokenSymbol": "USDT",
+    "platformCryptoId": 1027,
+    "dexerPlatformName": "Ethereum",
+    "memePumpInnerFlag": 0,
+    "stableCoinFlag": 1
+   },
+   {
+    "blockHeight": "26496705",
+    "firstActiveTime": "1622685845",
+    "price": "0.9988954255607964",
+    "walletAddress": "0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503",
+    "tokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "platformId": 1,
+    "percent": "11.4410306700",
+    "balance": "9184997800.493302000000000000000000000000000000",
+    "totalSupply": "80281209491.787546",
+    "publicName": "Binance: Binance-Peg Tokens",
+    "tags": "{\"tag_whale\":1,\"tag_smart_contract\":0}",
+    "addressExplorerUrl": "https://etherscan.io/address/%s",
+    "symbol": "ETH",
+    "nativeBalance": "454999.067578167206964102",
+    "fundingSource": "0xd183f2bbf8b28d9fec8367cb06fe72b88778c86b",
+    "fundingTime": "1622685690",
+    "tokenLogo": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+    "tokenSymbol": "USDT",
+    "platformCryptoId": 1027,
+    "dexerPlatformName": "Ethereum",
+    "memePumpInnerFlag": 0,
+    "stableCoinFlag": 1
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:32:01.931Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 473,
+  "credit_count": 1
+ }
+}

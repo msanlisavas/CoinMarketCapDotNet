@@ -6,9 +6,10 @@
 
 CoinMarketCapDotNet is a C# wrapper for the CoinMarketCap API, providing convenient access to cryptocurrency market data.
 
-## Migrating from v1?
+## Migrating
 
-See [MIGRATION-V1-TO-V2.md](MIGRATION-V1-TO-V2.md) for the full v1 → v2 migration guide.
+- From v2: see [MIGRATION-V2-TO-V3.md](MIGRATION-V2-TO-V3.md). The DEX methods and models changed.
+- From v1: see [MIGRATION-V1-TO-V2.md](MIGRATION-V1-TO-V2.md) first.
 
 ## Installation
 
@@ -38,7 +39,7 @@ Run the following command:
 NuGet\Install-Package CoinMarketCapDotNet
 ```
 
-v2 multi-targets `netstandard2.0` and `net8.0`. On `.NET 8` the package has zero runtime dependencies; on `netstandard2.0` it brings only `System.Text.Json` 8.x.
+The package multi-targets `netstandard2.0` and `net8.0`. On `.NET 8` the package has zero runtime dependencies; on `netstandard2.0` it brings only `System.Text.Json` 8.x.
 
 ## Usage
 
@@ -73,6 +74,17 @@ var api = new CoinMarketCapAPI(new CoinMarketCapOptions
 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
 var data = await api.Cryptocurrency.GetMapAsync(cancellationToken: cts.Token);
 ```
+
+### Without an API key
+
+CoinMarketCap offers a [keyless public API](https://coinmarketcap.com/api/documentation) for 35 endpoints, with a rate limit per IP address:
+
+```csharp
+var api = new CoinMarketCapAPI(new CoinMarketCapOptions { UseKeylessPublicApi = true });
+var prices = await api.Cryptocurrency.GetSimplePriceAsync(id: "1,1027", convert: "USD,EUR");
+```
+
+No key is sent in this mode, even if `ApiKey` is set. Endpoints outside the keyless set return an error.
 
 ### Error handling
 
@@ -137,7 +149,10 @@ You can layer any `DelegatingHandler` this way — Polly is not a dependency of 
 - **CommunityEndpoint**: Endpoints related to the community.
 - **FearAndGreedEndpoint**: CoinMarketCap Fear & Greed Index (added in v2.1.0).
 - **IndexEndpoint**: CMC 100 and CMC 20 market indices (added in v2.1.0).
-- **DexEndpoint**: DEX data — tokens, pairs, platforms, holders, K-line OHLCV (added across v2.2.0–v2.4.0). Has nested sub-endpoints: `Token`, `Pairs`, `Platform`, `Kline`, `Holders`.
+- **DexEndpoint**: DEX data: tokens, pairs, platforms, holders and K-line charts. Has nested sub-endpoints: `Token`, `Pairs`, `Platform`, `Kline`, `Holders`.
+- **DerivativesEndpoint**: Derivatives exchanges, perpetual and futures market pairs, and liquidations *(v3.0.0)*.
+- **RealWorldAssetsEndpoint**: Tokenized stocks, commodities, currencies and other real world assets *(v3.0.0)*.
+- **CmcAiEndpoint**: CMC AI questions, answers and top news *(v3.0.0)*.
 
 ---
 
@@ -151,7 +166,7 @@ You can layer any `DelegatingHandler` this way — Polly is not a dependency of 
 - **GetCategoryAsync**: Retrieves category details asynchronously.
 - **GetMapAsync**: Retrieves a mapping of all cryptocurrencies to unique CoinMarketCap IDs asynchronously.
 - **GetInfoAsync**: Retrieves cryptocurrency information asynchronously.
-- **GetListingLatestAsync**: Retrieves the latest cryptocurrency listings asynchronously.
+- **GetListingLatestAsync**: *Obsolete.* Use `GetListingLatestV3Async`.
 - **GetListingHistoricalAsync**: Retrieves historical cryptocurrency listings asynchronously.
 - **GetListingNewAsync**: Retrieves new cryptocurrency listings asynchronously.
 - **GetTrendingGainersLosersAsync**: Retrieves trending gainers and losers asynchronously.
@@ -159,13 +174,16 @@ You can layer any `DelegatingHandler` this way — Polly is not a dependency of 
 - **GetTrendingMostVisitedAsync**: Retrieves the most visited trending cryptocurrencies asynchronously.
 - **GetMarketPairsLatestAsync**: Retrieves the latest cryptocurrency market pairs asynchronously.
 - **GetOHLCVLatestAsync**: Retrieves the latest cryptocurrency OHLCV (Open, High, Low, Close, Volume) data asynchronously.
-- **GetOHCLVHistoricalAsync**: Retrieves historical cryptocurrency OHLCV (Open, High, Low, Close, Volume) data asynchronously.
+- **GetOHCLVHistoricalAsync**: *Obsolete.* Use `GetOHLCVHistoricalV5Async`.
 - **GetPricePerformanceStatsLatestAsync**: Retrieves the latest cryptocurrency price performance statistics asynchronously.
-- **GetQuotesHistoricalV2Async**: Retrieves historical cryptocurrency quotes using V2 endpoint asynchronously.
-- **GetQuotesLatestAsync**: Retrieves the latest cryptocurrency quotes asynchronously.
+- **GetQuotesHistoricalV2Async**: *Obsolete.* Use `GetQuotesHistoricalV3Async`.
+- **GetQuotesLatestAsync**: *Obsolete.* Use `GetQuotesLatestV3Async`.
 - **GetQuotesHistoricalV3Async**: Retrieves historical cryptocurrency quotes using V3 endpoint asynchronously.
 - **GetQuotesLatestV3Async**: Retrieves the latest cryptocurrency quotes using V3 endpoint asynchronously *(v2.1.0)*.
 - **GetListingLatestV3Async**: Retrieves the latest cryptocurrency listings using V3 endpoint asynchronously *(v2.1.0)*.
+- **GetSimplePriceAsync**: Lightweight latest price, with optional market cap, volume and 24h change *(v3.0.0)*.
+- **GetOHLCVHistoricalV5Async**: Historical candles from `1m` to `1M`, with market cap *(v3.0.0)*.
+- **GetTokenUnlocksListAsync**, **GetTokenUnlocksLatestAsync**, **GetTokenUnlockAllocationsAsync**: Token unlocks and supply allocations *(v3.0.0)*.
 
 ---
 
@@ -195,6 +213,7 @@ You can layer any `DelegatingHandler` this way — Polly is not a dependency of 
 
 - **GetQuotesHistoricalAsync**: Retrieves historical global market metrics quotes asynchronously.
 - **GetQuotesLatestAsync**: Retrieves the latest global market metrics quotes asynchronously.
+- **GetAltcoinSeasonIndexLatestAsync**, **GetAltcoinSeasonIndexHistoricalAsync**: CMC Altcoin Season Index *(v3.0.0)*.
 
 ---
 
@@ -203,6 +222,7 @@ You can layer any `DelegatingHandler` this way — Polly is not a dependency of 
 ### Methods
 
 - **GetPriceConversionAsync**: Retrieves price conversion data asynchronously.
+- **GetPostmanCollectionAsync**: CoinMarketCap's Postman collection, as raw JSON *(v3.0.0)*.
 
 ---
 
@@ -262,26 +282,48 @@ You can layer any `DelegatingHandler` this way — Polly is not a dependency of 
 
 ---
 
-## DexEndpoint *(v2.2.0–v2.4.0)*
+## DerivativesEndpoint *(v3.0.0)*
 
-27 DEX endpoints across 5 nested sub-groups. Access them via `api.Dex.<SubGroup>.<Method>Async(...)`.
+- **GetExchangesAsync**: Derivatives exchanges with aggregate statistics.
+- **GetMarketPairsByExchangeAsync**, **GetMarketPairsByCryptocurrencyAsync**: Perpetual and futures market pairs.
+- **GetLiquidationsLatestAsync**, **GetLiquidationsByExchangeAsync**, **GetLiquidationsByCryptocurrencyAsync**: Liquidations in total, by exchange and by cryptocurrency.
 
-> ⚠️ **Unverified endpoints.** Live integration testing for v2.5.1 was done on a CoinMarketCap **Standard**-tier key, which does not grant access to every DEX endpoint. The endpoints below were confirmed working end-to-end against the live API: `Dex.Pairs.GetSpotPairsLatestAsync`, `Dex.Pairs.GetQuotesLatestAsync`, `Dex.Platform.GetListAsync`, `Dex.Platform.GetDetailAsync`. The remaining DEX endpoints either returned `403 Forbidden` (plan-gated — `Dex.Token.GetTrendingAsync`, `GetNewListAsync`, `GetMemeListAsync`, `GetGainerLoserAsync`) or a persistent `error_code: 500 "The system is busy"` response on this tier (which CMC appears to use in place of `403` for some plan-gated endpoints: `Dex.Token.GetTokenAsync`, `GetPriceAsync`, `GetPoolsAsync`, `GetLiquidityAsync`, `GetTransactionsAsync`, `GetSecurityAsync`, `SearchAsync`, `GetLiquidityChangeAsync`, all `Dex.Kline.*`, and the GET-based `Dex.Holders.*` methods). Their wrapper code follows the documented request contract and the unit tests cover URL shape and parameters, but their response-body deserialization has not been exercised against a real response. **If you are on a Professional or Enterprise plan and hit shape mismatches, please [open an issue](https://github.com/msanlisavas/CoinMarketCapDotNet/issues) with the raw response body so we can align the models.**
+---
+
+## RealWorldAssetsEndpoint *(v3.0.0)*
+
+- **GetMapAsync**, **GetInfoAsync**, **GetListAsync**: RWA identifiers, metadata and market data.
+- **GetQuotesLatestAsync**, **GetQuotesHistoricalAsync**, **GetMarketPairsAsync**: Quotes and markets.
+- **GetIssuersAsync**, **GetIssuerAsync**: Token issuers.
+
+---
+
+## CmcAiEndpoint *(v3.0.0)*
+
+- **GetLatestAsync**: Market questions, answers and top news.
+- **GetCoinInsightsAsync**: Insights per cryptocurrency.
+- **GetCoinMapAsync**: Cryptocurrencies with CMC AI coverage.
+
+---
+
+## DexEndpoint
+
+25 DEX endpoints across 5 nested sub-groups. Access them via `api.Dex.<SubGroup>.<Method>Async(...)`. Tokens are identified by contract address and platform name, for example `GetTokenAsync("0x...", "ethereum")`.
 
 ### Dex.Token *(v2.2.0, 14 methods)*
 
 Token-level DEX data. Mix of POST and GET.
 
-- **GetTrendingAsync** *(POST)*: Trending DEX tokens, filterable by network.
+- **GetTrendingAsync** *(POST)*: Trending DEX tokens, with filters, sorting and paging.
 - **BatchQueryAsync** *(POST)*: Multi-token query in one request.
 - **BatchPriceAsync** *(POST)*: Multi-token price query.
 - **GetNewListAsync** *(POST)*: Newly launched DEX tokens.
-- **GetMemeListAsync** *(POST)*: DEX meme tokens.
+- **GetMemeListAsync** *(POST)*: Meme coins by stage: new, about to graduate, graduated.
 - **GetGainerLoserAsync** *(POST)*: Top DEX gainers and losers.
 - **GetTokenAsync**: Detailed information for a specific token.
 - **GetPriceAsync**: Current price for a specific token.
 - **GetPoolsAsync**: All liquidity pools for a token.
-- **GetLiquidityAsync**: Current liquidity snapshot.
+- **GetLiquidityAsync**: Total liquidity over time.
 - **GetTransactionsAsync**: Recent swap/trade history.
 - **GetSecurityAsync**: Security audit summary (honeypot detection, buy/sell taxes).
 - **SearchAsync**: Search DEX tokens by keyword.
@@ -299,7 +341,7 @@ DEX trading pair data.
 Blockchain network metadata.
 
 - **GetListAsync**: List of all DEX-supported blockchain platforms.
-- **GetDetailAsync**: Detailed metadata for a specific platform (chain ID, explorer URL, supported DEXs).
+- **GetDetailAsync**: Detailed metadata for a specific platform (chain ID, explorer URLs).
 
 ### Dex.Kline *(v2.3.0, 2 methods)*
 
@@ -312,7 +354,7 @@ DEX OHLCV chart data.
 
 Wallet distribution and holder classification.
 
-- **GetListAsync** *(POST)*: Paginated holder list with classification, balance, P/L.
+- **GetListAsync** *(POST)*: Holders with balance and P/L, by holder group.
 - **GetDetailAsync** *(POST)*: Detailed info for a specific wallet address.
 - **GetTrendListAsync**: Holder metrics trend over time (count + top-N holding ratios).
 - **GetTagCountAsync**: Holder counts grouped by wallet tags (whale, KOL, smart money, bot, etc.).
@@ -382,6 +424,34 @@ MIT License
 
 ## Release Notes
 
+### v3.0.0
+
+Covers all 92 REST endpoints in CoinMarketCap's documentation as of December 2026. See [MIGRATION-V2-TO-V3.md](MIGRATION-V2-TO-V3.md) for the breaking changes.
+
+**New**
+
+- 25 endpoints: Simple Price, OHLCV historical v5, Token Unlocks (3), Altcoin Season Index (2), Derivatives and liquidations (6), Real World Assets (8), CMC AI (3) and the Postman collection.
+- Keyless mode: `CoinMarketCapOptions.UseKeylessPublicApi`.
+- Fields that CoinMarketCap added to existing responses, such as DeFi, stablecoin and derivatives totals in global metrics, index constituent prices and units, and unlocked market cap.
+- `Status.TotalCount`.
+
+**Fixed**
+
+- **DEX (breaking).** Requests now use the documented parameters, and the models match the responses. In v2 most of these calls failed or returned empty data. The v2.5.1 notes attributed that to plan limits, which was wrong for most of them.
+- `GetInfoAsync` by ID, `GetCategoryAsync`, `GetCategoriesAsync` and `GetPriceConversionAsync` by ID threw `JsonException` on live responses.
+- `Index` historical methods ignored `start` and `end`.
+- CoinMarketCap error codes inside an HTTP 200 response now map to the matching typed exception.
+
+**Obsolete**
+
+- `GetListingLatestAsync`, `GetQuotesLatestAsync`, `GetQuotesHistoricalV2Async` and `GetOHCLVHistoricalAsync`, because CoinMarketCap deprecated their endpoints.
+
+**How this was tested**
+
+- 34 of the 35 keyless endpoints were called live through this library and read correctly. The other one, `Dex.Token.GetLiquidityAsync`, currently gets HTTP 400 "Parameter error" from CoinMarketCap, even for the example in its documentation.
+- Endpoints that need a key were checked against the documented schemas only, not live. This includes Token Unlocks, OHLCV v5, Derivatives, Real World Assets, CMC AI, the POST-based `Dex.Token` methods, `Dex.Holders.GetTrendListAsync` and `Dex.Holders.GetTagCountAsync`. If a response does not match, please [open an issue](https://github.com/msanlisavas/CoinMarketCapDotNet/issues) with the raw body.
+- The WebSocket API (beta) is not covered.
+
 ### v2.5.1
 
 Bug-fix release hardening the v2.x endpoints against live CoinMarketCap responses. Most users should upgrade.
@@ -406,8 +476,6 @@ Bug-fix release hardening the v2.x endpoints against live CoinMarketCap response
 
 - Added 32 integration tests covering the v2.1 and later endpoints (Fear & Greed, CMC 100 / CMC 20 indices, V3 cryptocurrency listings and quotes, and all 25 DEX methods). Tests read the API key from the `CMC_API_KEY` environment variable at construction time with the old placeholder still honoured as a fallback.
 - Replaced 36 stale `Assert.ThrowsAsync<Exception>` calls with `Assert.ThrowsAnyAsync<Exception>`. `Assert.ThrowsAsync` matches the exact exception type; the v2.0 release started throwing typed `CoinMarketCapXException` subclasses, so these assertions had been failing against the live API since v2.0.
-
-See the v2.2.0–v2.4.0 DEX section above for the known DEX endpoint coverage caveat on non-Professional/Enterprise keys.
 
 ### v2.5.0
 

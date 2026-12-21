@@ -1,32 +1,57 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using CoinMarketCapDotNet.Models.General;
 
 namespace CoinMarketCapDotNet.Models.Dex.Token.Security
 {
+    /// <summary>Security report of a token.</summary>
     public class DexTokenSecurityData
     {
-        [JsonPropertyName("address")]
-        public string? Address { get; set; }
+        /// <summary>Platform name</summary>
+        [JsonPropertyName("platformName")]
+        public string? PlatformName { get; set; }
 
-        [JsonPropertyName("network_slug")]
-        public string? NetworkSlug { get; set; }
+        /// <summary>Platform ID</summary>
+        [JsonPropertyName("platformId")]
+        public int? PlatformId { get; set; }
 
-        [JsonPropertyName("is_honeypot")]
-        public bool? IsHoneypot { get; set; }
+        /// <summary>Token contract address</summary>
+        [JsonPropertyName("tokenContractAddress")]
+        public string? TokenContractAddress { get; set; }
 
-        [JsonPropertyName("is_mintable")]
-        public bool? IsMintable { get; set; }
+        /// <summary>Overall security level</summary>
+        [JsonPropertyName("securityLevel")]
+        public string? SecurityLevel { get; set; }
 
-        [JsonPropertyName("is_proxy")]
-        public bool? IsProxy { get; set; }
+        /// <summary>Overall category level</summary>
+        [JsonPropertyName("categoryLevel")]
+        public string? CategoryLevel { get; set; }
 
-        [JsonPropertyName("buy_tax")]
-        public double? BuyTax { get; set; }
+        /// <summary>Overall security batch level</summary>
+        [JsonPropertyName("securityBatchLevel")]
+        public int? SecurityBatchLevel { get; set; }
 
-        [JsonPropertyName("sell_tax")]
-        public double? SellTax { get; set; }
+        [JsonPropertyName("extra")]
+        public DexTokenSecurityExtraData? Extra { get; set; }
 
-        [JsonPropertyName("audit_warnings")]
-        public List<string> AuditWarnings { get; set; } = new List<string>();
+        /// <summary>Detailed security items</summary>
+        [JsonPropertyName("securityItems")]
+        [JsonConverter(typeof(NullTolerantListConverterFactory))]
+        public List<DexTokenSecurityItemData> SecurityItems { get; set; } = new List<DexTokenSecurityItemData>();
+
+        [JsonPropertyName("evmDisplay")]
+        public DexTokenSecurityDisplayData? EvmDisplay { get; set; }
+
+        [JsonPropertyName("solanaDisplay")]
+        public DexTokenSecurityDisplayData? SolanaDisplay { get; set; }
+
+        /// <summary>token security exist</summary>
+        [JsonPropertyName("exist")]
+        public bool? Exists { get; set; }
+
+        /// <summary>token security exist</summary>
+        [JsonPropertyName("tags")]
+        [JsonConverter(typeof(NullTolerantListConverterFactory))]
+        public List<string> Tags { get; set; } = new List<string>();
     }
 }

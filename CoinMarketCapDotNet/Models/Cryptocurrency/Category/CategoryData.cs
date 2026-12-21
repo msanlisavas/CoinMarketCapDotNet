@@ -1,5 +1,6 @@
 using CoinMarketCapDotNet.Models.General;
 using System.Text.Json.Serialization;
+using System;
 using System.Collections.Generic;
 
 namespace CoinMarketCapDotNet.Models.Cryptocurrency.Category
@@ -8,7 +9,7 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.Category
     {
 
         [JsonPropertyName("id")]
-        public int Id { get; set; }
+        public string? Id { get; set; }
 
         [JsonPropertyName("name")]
         public string? Name { get; set; }
@@ -39,5 +40,8 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.Category
 
         [JsonPropertyName("coins")]
         public List<CoinsData> Coins { get; set; } = new List<CoinsData>();
+
+        [JsonPropertyName("last_updated")]
+        public DateTime? LastUpdated { get; set; }
     }
 }

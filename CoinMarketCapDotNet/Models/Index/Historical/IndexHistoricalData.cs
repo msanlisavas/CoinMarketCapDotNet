@@ -1,3 +1,5 @@
+using CoinMarketCapDotNet.Models.General;
+using System.Collections.Generic;
 using System;
 using System.Text.Json.Serialization;
 
@@ -13,5 +15,9 @@ namespace CoinMarketCapDotNet.Models.Index.Historical
 
         [JsonPropertyName("timestamp")]
         public DateTime? Timestamp { get; set; }
+
+        [JsonPropertyName("constituents")]
+        [JsonConverter(typeof(NullTolerantListConverterFactory))]
+        public List<IndexConstituentData> Constituents { get; set; } = new List<IndexConstituentData>();
     }
 }

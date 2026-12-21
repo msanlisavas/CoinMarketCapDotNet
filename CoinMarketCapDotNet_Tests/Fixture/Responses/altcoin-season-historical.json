@@ -1,0 +1,25 @@
+{
+ "data": {
+  "timeframe": "7d",
+  "points": [
+   {
+    "timestamp": "2026-12-15T00:00:00Z",
+    "altcoin_index": 72,
+    "altcoin_marketcap": 750283419711.87
+   },
+   {
+    "timestamp": "2026-12-16T00:00:00Z",
+    "altcoin_index": 67,
+    "altcoin_marketcap": 746979836081.35
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:32:01.208Z",
+  "error_code": 0,
+  "error_message": null,
+  "elapsed": 3,
+  "credit_count": 1,
+  "notice": null
+ }
+}

@@ -8,6 +8,7 @@
             public static string V2 { get; } = "v2";
             public static string V3 { get; } = "v3";
             public static string V4 { get; } = "v4";
+            public static string V5 { get; } = "v5";
         }
 
         public static class Cryptocurrency
@@ -39,6 +40,7 @@
             {
                 public static string Latest { get; } = $"{Version.V2}/cryptocurrency/ohlcv/latest";
                 public static string Historical { get; } = $"{Version.V2}/cryptocurrency/ohlcv/historical";
+                public static string HistoricalV5 { get; } = $"{Version.V5}/cryptocurrency/ohlcv/historical";
             }
             public static class PricePerformanceStats
             {
@@ -51,7 +53,13 @@
                 public static string HistoricalV3 { get; } = $"{Version.V3}/cryptocurrency/quotes/historical";
                 public static string LatestV3 { get; } = $"{Version.V3}/cryptocurrency/quotes/latest";
             }
-            // Add more endpoints for the Cryptocurrency category here
+            public static string SimplePrice { get; } = $"{Version.V2}/simple/price";
+            public static class TokenUnlocks
+            {
+                public static string List { get; } = $"{Version.V5}/cryptocurrency/token-unlocks/list";
+                public static string Latest { get; } = $"{Version.V5}/cryptocurrency/token-unlocks/latest";
+                public static string Allocations { get; } = $"{Version.V5}/cryptocurrency/token-unlocks/allocations";
+            }
         }
         public static class Dex
         {
@@ -139,6 +147,37 @@
 
 
         }
+        public static class AltcoinSeasonIndex
+        {
+            public static string Latest { get; } = $"{Version.V1}/altcoin-season-index/latest";
+            public static string Historical { get; } = $"{Version.V1}/altcoin-season-index/historical";
+        }
+        public static class RealWorldAssets
+        {
+            public static string Map { get; } = $"{Version.V5}/real-world-assets/map";
+            public static string Info { get; } = $"{Version.V5}/real-world-assets/info";
+            public static string List { get; } = $"{Version.V5}/real-world-assets/assets/list";
+            public static string QuotesLatest { get; } = $"{Version.V5}/real-world-assets/quotes/latest";
+            public static string QuotesHistorical { get; } = $"{Version.V5}/real-world-assets/quotes/historical";
+            public static string MarketPairs { get; } = $"{Version.V5}/real-world-assets/market-pairs/list";
+            public static string Issuers { get; } = $"{Version.V5}/real-world-assets/issuers/list";
+            public static string Issuer { get; } = $"{Version.V5}/real-world-assets/issuers";
+        }
+        public static class Derivatives
+        {
+            public static string Exchanges { get; } = $"{Version.V5}/exchange/derivatives/list";
+            public static string MarketPairsByExchange { get; } = $"{Version.V5}/exchange/derivatives/market-pairs/list/latest";
+            public static string MarketPairsByCryptocurrency { get; } = $"{Version.V5}/cryptocurrency/derivatives/market-pairs/list/latest";
+            public static string LiquidationsLatest { get; } = $"{Version.V5}/derivatives/liquidations/quotes/latest";
+            public static string LiquidationsByExchange { get; } = $"{Version.V5}/derivatives/liquidations/exchange/list/latest";
+            public static string LiquidationsByCryptocurrency { get; } = $"{Version.V5}/derivatives/liquidations/cryptocurrency/list/latest";
+        }
+        public static class CmcAi
+        {
+            public static string Latest { get; } = $"{Version.V5}/cmc-ai/latest";
+            public static string CoinsLatest { get; } = $"{Version.V5}/cmc-ai/coins/latest";
+            public static string CoinsMap { get; } = $"{Version.V5}/cmc-ai/coins/map";
+        }
         public static class FearAndGreed
         {
             public static string Latest { get; } = $"{Version.V3}/fear-and-greed/latest";
@@ -154,6 +193,7 @@
         public static class Tools
         {
             public static string PriceConversion { get; } = $"{Version.V2}/tools/price-conversion";
+            public static string Postman { get; } = $"{Version.V1}/tools/postman";
         }
         public static class Blockchain
         {

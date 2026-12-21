@@ -1,0 +1,151 @@
+{
+ "data": {
+  "n": "Tether USD",
+  "sym": "USDT",
+  "addr": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "plt": "Ethereum",
+  "pdex": "Ethereum",
+  "pcid": 1027,
+  "pid": 1,
+  "dec": 6,
+  "own": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+  "web": "https://tether.to",
+  "tw": "https://twitter.com/tether",
+  "tg": "",
+  "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+  "pubAt": "1511829681000",
+  "mcap": "80191047987.941072267827473315",
+  "ts": "80281209491.787546",
+  "liqUsd": "310171926.390642569857257824",
+  "hld": "0",
+  "p": "0.9988769289299796",
+  "ph24h": "1.011750471784339863220687003321376867",
+  "pl24h": "0.991089134243272949072842305692413093",
+  "pt": "1797887867000",
+  "fpct": "1589829277000",
+  "sts": [
+   {
+    "tp": "5m",
+    "vu": "723063.839053145801554611",
+    "txs": "22",
+    "nb": "8",
+    "ns": "14",
+    "bvu": "148496.488176724555445875",
+    "svu": "574567.350876421246108736",
+    "but": "8",
+    "sut": "13",
+    "pc": 0.0,
+    "ut": "21"
+   },
+   {
+    "tp": "1h",
+    "vu": "10890470.601401142601560828",
+    "txs": "373",
+    "nb": "171",
+    "ns": "202",
+    "bvu": "4137865.953645701834459708",
+    "svu": "6752604.64775544076710112",
+    "but": "121",
+    "sut": "133",
+    "pc": 0.0,
+    "ut": "234"
+   }
+  ],
+  "pls": [
+   {
+    "addr": "0x147d15e009a63ebed5196ea029679329204f98fd",
+    "v24": "2181376.073486794270611519",
+    "pubAt": "1720250075000",
+    "t0": {
+     "addr": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/2396.png",
+     "n": "Wrapped Ether",
+     "sym": "WETH",
+     "liq": "18444.911557946869232509",
+     "liqUsd": "27154607.905020850967541662"
+    },
+    "t1": {
+     "addr": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+     "n": "Tether USD",
+     "sym": "USDT",
+     "liq": "27181938.498252",
+     "liqUsd": "27073144.452262047305687991"
+    },
+    "bidx": 0,
+    "exid": 32396,
+    "exn": "Ring Exchange (Ethereum)",
+    "liqUsd": "54227752.357282898273229652",
+    "fa": "0xeb2a625b704d73e82946d8d026e1f588eed06416",
+    "mi": false
+   },
+   {
+    "addr": "0x3b1b1f2e775a6db1664f8e7d59ad568605ea2406312c11aef03146c0cf89d5b9",
+    "v24": "137795931.495966499416128159",
+    "pubAt": "1768358735000",
+    "t0": {
+     "addr": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+     "n": "Tether USD",
+     "sym": "USDT",
+     "liq": "29936469.612926",
+     "liqUsd": "29902848.829965178007369077"
+    },
+    "t1": {
+     "addr": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+     "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/33039.png",
+     "n": "USDS Stablecoin",
+     "sym": "USDS",
+     "liq": "20195829.694835877458697817",
+     "liqUsd": "20191458.011884290088986395"
+    },
+    "bidx": 1,
+    "exid": 11955,
+    "exn": "Uniswap v4 (Ethereum)",
+    "liqUsd": "50094306.841849468096355471",
+    "fa": "0x000000000004444c5dc75cb358380d2e3de08a90",
+    "mi": false
+   }
+  ],
+  "turl": "https://ring.exchange/#/swap",
+  "nps": "10",
+  "rl": "safe",
+  "lf": 1,
+  "cid": 825,
+  "lmc": "169975444429.983479815480602925",
+  "lsmc": "169975444429.983479815480602925",
+  "ltcs": "170172599805.68790865",
+  "ltda": "1424822400000",
+  "cexs": [
+   {
+    "id": 1110,
+    "slug": "primexbt",
+    "n": "PrimeXBT",
+    "lg": "https://s2.coinmarketcap.com/static/img/exchanges/64x64/1110.png",
+    "wst": "https://primexbt.com/",
+    "cat": [
+     "DERIVATIVES"
+    ]
+   },
+   {
+    "id": 10783,
+    "slug": "hyperpay-futures",
+    "n": "HyperPay Futures",
+    "lg": "https://s2.coinmarketcap.com/static/img/exchanges/64x64/10783.png",
+    "wst": "https://www.hyperpay.io/futures/",
+    "cat": [
+     "DERIVATIVES"
+    ]
+   }
+  ],
+  "ecs": 0,
+  "la": 0
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:02.913Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 205,
+  "credit_count": 1
+ }
+}

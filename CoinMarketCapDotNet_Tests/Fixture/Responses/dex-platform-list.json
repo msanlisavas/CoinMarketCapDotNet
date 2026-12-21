@@ -1,0 +1,45 @@
+{
+ "data": [
+  {
+   "id": 14,
+   "n": "BNB Smart Chain (BEP20)",
+   "uf": "https://bscscan.com/token/%s",
+   "dn": "BSC",
+   "txuf": "https://bscscan.com/tx/%s",
+   "v": true,
+   "p": false,
+   "addrUrl": "https://bscscan.com/address/%s",
+   "chId": 56,
+   "puf": "https://bscscan.com/address/%s",
+   "wcId": 7192,
+   "hl": 0,
+   "pltA": "BSC",
+   "na": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "cid": 1839
+  },
+  {
+   "id": 16,
+   "n": "Solana",
+   "uf": "https://solscan.io/token/%s",
+   "dn": "Solana",
+   "txuf": "https://solscan.io/tx/%s",
+   "v": true,
+   "p": false,
+   "addrUrl": "https://solscan.io/account/%s",
+   "chId": -1,
+   "puf": "https://solscan.io/address/%s",
+   "wcId": 16116,
+   "hl": 0,
+   "pltA": "SOL",
+   "na": "So11111111111111111111111111111111111111111",
+   "cid": 5426
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:04.050Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 20,
+  "credit_count": 1
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "data": {
+  "id": 1,
+  "symbol": "BTC",
+  "name": "Bitcoin",
+  "amount": 2,
+  "quote": {
+   "USD": {
+    "price": 89791.4234980403,
+    "last_updated": "2026-12-21T21:17:05.000Z"
+   }
+  },
+  "last_updated": "2026-12-21T21:17:57.048Z"
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:01.697Z",
+  "error_code": 0,
+  "error_message": null,
+  "elapsed": 3,
+  "credit_count": 1,
+  "notice": null
+ }
+}

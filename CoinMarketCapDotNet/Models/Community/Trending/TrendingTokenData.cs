@@ -21,5 +21,8 @@ namespace CoinMarketCapDotNet.Models.Community.Trending
 
         [JsonPropertyName("cmc_rank")]
         public int? CmcRank { get; set; }
+
+        [JsonPropertyName("rank")]
+        public double? Rank { get; set; }
     }
 }

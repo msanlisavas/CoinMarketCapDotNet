@@ -45,6 +45,15 @@ namespace CoinMarketCapDotNet.Api
         /// <summary>DEX data — tokens, pairs, platforms, holders, K-line (v2.2.0+).</summary>
         CoinMarketCapAPI.DexEndpoint Dex { get; }
 
+        /// <summary>Real World Assets — tokenized stocks, commodities, ETFs and more (v3.0.0+).</summary>
+        CoinMarketCapAPI.RealWorldAssetsEndpoint RealWorldAssets { get; }
+
+        /// <summary>Derivatives exchanges, perpetual/futures market pairs and liquidations (v3.0.0+).</summary>
+        CoinMarketCapAPI.DerivativesEndpoint Derivatives { get; }
+
+        /// <summary>CMC AI questions, answers and top news (v3.0.0+).</summary>
+        CoinMarketCapAPI.CmcAiEndpoint CmcAi { get; }
+
         /// <summary>Low-level GET transport. Most consumers should use the endpoint-group methods instead; this is exposed for calling endpoints the wrapper does not yet cover.</summary>
         /// <typeparam name="T">Expected response body type.</typeparam>
         /// <param name="endpoint">Endpoint path (relative to the API base address), may include a query string.</param>

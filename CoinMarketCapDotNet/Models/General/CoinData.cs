@@ -18,10 +18,10 @@ namespace CoinMarketCapDotNet.Models.General
         public string? Slug { get; set; }
 
         [JsonPropertyName("cmc_rank")]
-        public int CmcRank { get; set; }
+        public int? CmcRank { get; set; }
 
         [JsonPropertyName("num_market_pairs")]
-        public int NumMarketPairs { get; set; }
+        public int? NumMarketPairs { get; set; }
 
         [JsonPropertyName("circulating_supply")]
         public double? CirculatingSupply { get; set; }

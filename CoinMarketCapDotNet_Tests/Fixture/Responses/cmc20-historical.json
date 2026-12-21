@@ -1,0 +1,59 @@
+{
+ "data": [
+  {
+   "value": 97.02,
+   "update_time": "2026-12-19T00:00:00.000Z",
+   "constituents": [
+    {
+     "id": 1,
+     "priceUsd": 45683.18975356675,
+     "units": 0.00144954373134,
+     "name": "Bitcoin",
+     "symbol": "BTC",
+     "url": "https://coinmarketcap.com/currencies/bitcoin",
+     "weight": 68.26
+    },
+    {
+     "id": 1027,
+     "priceUsd": 1514.0381537363453,
+     "units": 0.00880786380062,
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "url": "https://coinmarketcap.com/currencies/ethereum",
+     "weight": 13.75
+    }
+   ]
+  },
+  {
+   "value": 99.86,
+   "update_time": "2026-12-20T00:00:00.000Z",
+   "constituents": [
+    {
+     "id": 1,
+     "priceUsd": 47037.23396112926,
+     "units": 0.00144954373134,
+     "name": "Bitcoin",
+     "symbol": "BTC",
+     "url": "https://coinmarketcap.com/currencies/bitcoin",
+     "weight": 68.28
+    },
+    {
+     "id": 1027,
+     "priceUsd": 1563.4847156982412,
+     "units": 0.00880786380062,
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "url": "https://coinmarketcap.com/currencies/ethereum",
+     "weight": 13.8
+    }
+   ]
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:02.534Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 9,
+  "credit_count": 1
+ }
+}

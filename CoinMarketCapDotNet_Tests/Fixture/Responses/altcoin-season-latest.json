@@ -1,0 +1,19 @@
+{
+ "data": {
+  "altcoin_index": 52,
+  "altcoin_marketcap": 764933411982.06,
+  "snapshot_time": "2026-12-21T21:29:25Z",
+  "yearly_high": 72,
+  "yearly_high_date": "2026-12-15",
+  "yearly_low": 16,
+  "yearly_low_date": "2025-12-25"
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:32:01.249Z",
+  "error_code": 0,
+  "error_message": null,
+  "elapsed": 2,
+  "credit_count": 1,
+  "notice": null
+ }
+}

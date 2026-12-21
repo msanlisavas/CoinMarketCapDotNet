@@ -33,5 +33,8 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.Map
 
         [JsonPropertyName("platform")]
         public PlatformData? Platform { get; set; }
+
+        [JsonPropertyName("status")]
+        public string? Status { get; set; }
     }
 }

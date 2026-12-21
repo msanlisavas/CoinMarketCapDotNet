@@ -32,6 +32,12 @@ namespace CoinMarketCapDotNet.Models.Cryptocurrency.MarketPairs
 
         [JsonPropertyName("quote")]
         public Dictionary<string, QuoteData>? Quote { get; set; }
-    }
 
+        [JsonPropertyName("outlier_detected")]
+        public int? OutlierDetected { get; set; }
+
+        [JsonPropertyName("exclusions")]
+        [JsonConverter(typeof(NullTolerantListConverterFactory))]
+        public List<string> Exclusions { get; set; } = new List<string>();
+    }
 }

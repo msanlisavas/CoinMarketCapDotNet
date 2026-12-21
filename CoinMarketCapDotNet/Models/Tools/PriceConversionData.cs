@@ -7,7 +7,7 @@ namespace CoinMarketCapDotNet.Models.Tools
     public class PriceConversionData
     {
         [JsonPropertyName("id")]
-        public string? Id { get; set; }
+        public int? Id { get; set; }
 
         [JsonPropertyName("name")]
         public string? Name { get; set; }

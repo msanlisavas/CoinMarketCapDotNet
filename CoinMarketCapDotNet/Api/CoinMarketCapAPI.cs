@@ -64,31 +64,6 @@ using CoinMarketCapDotNet.Models.Exchange.Quotes.Historical;
 using CoinMarketCapDotNet.Models.Exchange.Quotes.Historical.Query;
 using CoinMarketCapDotNet.Models.Exchange.Quotes.Latest;
 using CoinMarketCapDotNet.Models.Exchange.Quotes.Latest.Query;
-using CoinMarketCapDotNet.Models.Dex.Holders.Count;
-using CoinMarketCapDotNet.Models.Dex.Holders.Detail;
-using CoinMarketCapDotNet.Models.Dex.Holders.List;
-using CoinMarketCapDotNet.Models.Dex.Holders.TagCount;
-using CoinMarketCapDotNet.Models.Dex.Holders.Trend;
-using CoinMarketCapDotNet.Models.Dex.Kline.Candles;
-using CoinMarketCapDotNet.Models.Dex.Kline.Points;
-using CoinMarketCapDotNet.Models.Dex.Pairs.QuotesLatest;
-using CoinMarketCapDotNet.Models.Dex.Pairs.SpotLatest;
-using CoinMarketCapDotNet.Models.Dex.Platform.Detail;
-using CoinMarketCapDotNet.Models.Dex.Platform.List;
-using CoinMarketCapDotNet.Models.Dex.Token.BatchPrice;
-using CoinMarketCapDotNet.Models.Dex.Token.BatchQuery;
-using CoinMarketCapDotNet.Models.Dex.Token.Detail;
-using CoinMarketCapDotNet.Models.Dex.Token.GainerLoser;
-using CoinMarketCapDotNet.Models.Dex.Token.Liquidity;
-using CoinMarketCapDotNet.Models.Dex.Token.LiquidityChange;
-using CoinMarketCapDotNet.Models.Dex.Token.MemeList;
-using CoinMarketCapDotNet.Models.Dex.Token.NewList;
-using CoinMarketCapDotNet.Models.Dex.Token.Pools;
-using CoinMarketCapDotNet.Models.Dex.Token.Price;
-using CoinMarketCapDotNet.Models.Dex.Token.Search;
-using CoinMarketCapDotNet.Models.Dex.Token.Security;
-using CoinMarketCapDotNet.Models.Dex.Token.Transactions;
-using CoinMarketCapDotNet.Models.Dex.Token.Trending;
 using CoinMarketCapDotNet.Models.FearAndGreed.Historical;
 using CoinMarketCapDotNet.Models.FearAndGreed.Historical.Query;
 using CoinMarketCapDotNet.Models.FearAndGreed.Latest;
@@ -108,7 +83,7 @@ using CoinMarketCapDotNet.Models.Tools.Query;
 
 namespace CoinMarketCapDotNet.Api
 {
-    public class CoinMarketCapAPI : ICoinMarketCapAPI
+    public partial class CoinMarketCapAPI : ICoinMarketCapAPI
     {
         private static readonly HttpClient _defaultClient = new HttpClient();
         private readonly HttpClient _client;
@@ -120,20 +95,27 @@ namespace CoinMarketCapDotNet.Api
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             Converters = { new JsonStringEnumConverter() }
         };
-        private readonly string apiKey;
+        private readonly string? apiKey; // null in keyless mode
         private readonly string apiBase;
 
         public CoinMarketCapAPI(CoinMarketCapOptions options, HttpClient? httpClient = null)
         {
             if (options is null) throw new ArgumentNullException(nameof(options));
-            if (string.IsNullOrWhiteSpace(options.ApiKey))
-                throw new ArgumentException("ApiKey must be provided.", nameof(options));
+            if (options.UseKeylessPublicApi && options.UseSandbox)
+                throw new ArgumentException("UseKeylessPublicApi and UseSandbox cannot be used together.", nameof(options));
+            if (!options.UseKeylessPublicApi && string.IsNullOrWhiteSpace(options.ApiKey))
+                throw new ArgumentException("ApiKey must be provided unless UseKeylessPublicApi is set.", nameof(options));
 
-            this.apiKey = options.ApiKey;
+            // The keyless API must not receive an API key header, so any configured key is ignored.
+            this.apiKey = options.UseKeylessPublicApi ? null : options.ApiKey;
             if (options.BaseAddress is not null)
             {
                 var raw = options.BaseAddress.ToString();
                 this.apiBase = raw.EndsWith("/") ? raw : raw + "/";
+            }
+            else if (options.UseKeylessPublicApi)
+            {
+                this.apiBase = "https://pro-api.coinmarketcap.com/public-api/";
             }
             else
             {
@@ -174,6 +156,9 @@ namespace CoinMarketCapDotNet.Api
             Key = new KeyEndpoint(this);
             Content = new ContentEndpoint(this);
             Community = new CommunityEndpoint(this);
+            RealWorldAssets = new RealWorldAssetsEndpoint(this);
+            Derivatives = new DerivativesEndpoint(this);
+            CmcAi = new CmcAiEndpoint(this);
         }
 
         public CoinMarketCapAPI(string apiKey, bool useSandbox = false)
@@ -209,6 +194,9 @@ namespace CoinMarketCapDotNet.Api
             Key = new KeyEndpoint(this); // Initialize Key instance
             Content = new ContentEndpoint(this); // Initialize Content instance
             Community = new CommunityEndpoint(this); // Initialize Community instance
+            RealWorldAssets = new RealWorldAssetsEndpoint(this);
+            Derivatives = new DerivativesEndpoint(this);
+            CmcAi = new CmcAiEndpoint(this);
         }
 
         private bool _disposed;
@@ -232,7 +220,7 @@ namespace CoinMarketCapDotNet.Api
         public async Task<T> GetDataAsync<T>(string endpoint, CancellationToken cancellationToken = default) where T : class
         {
             var request = new HttpRequestMessage(HttpMethod.Get, $"{apiBase}{endpoint}");
-            request.Headers.Add("X-CMC_PRO_API_KEY", apiKey);
+            if (apiKey is not null) request.Headers.Add("X-CMC_PRO_API_KEY", apiKey);
             request.Headers.Add("Accept", "application/json");
 
             var response = await _client.SendAsync(request, cancellationToken).ConfigureAwait(false);
@@ -243,7 +231,7 @@ namespace CoinMarketCapDotNet.Api
         public async Task<T> PostDataAsync<T>(string endpoint, object body, CancellationToken cancellationToken = default) where T : class
         {
             var request = new HttpRequestMessage(HttpMethod.Post, $"{apiBase}{endpoint}");
-            request.Headers.Add("X-CMC_PRO_API_KEY", apiKey);
+            if (apiKey is not null) request.Headers.Add("X-CMC_PRO_API_KEY", apiKey);
             request.Headers.Add("Accept", "application/json");
             var json = JsonSerializer.Serialize(body, JsonOptions);
             request.Content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -337,7 +325,7 @@ namespace CoinMarketCapDotNet.Api
         {
             try
             {
-                var parsed = JsonSerializer.Deserialize<ResponseDict<Status>>(body, JsonOptions);
+                var parsed = JsonSerializer.Deserialize<StatusEnvelope>(body, JsonOptions);
                 return (parsed?.Status?.ErrorCode, parsed?.Status?.ErrorMessage);
             }
             catch
@@ -352,11 +340,11 @@ namespace CoinMarketCapDotNet.Api
         private static HttpStatusCode MapInBodyErrorCodeToHttpStatus(int errorCode) => errorCode switch
         {
             400 => HttpStatusCode.BadRequest,
-            401 => HttpStatusCode.Unauthorized,
-            402 => HttpStatusCode.PaymentRequired,
-            403 => HttpStatusCode.Forbidden,
+            401 or 1001 or 1002 => HttpStatusCode.Unauthorized,
+            402 or 1003 or 1004 => HttpStatusCode.PaymentRequired,
+            403 or 1005 or 1006 or 1007 => HttpStatusCode.Forbidden,
             404 => HttpStatusCode.NotFound,
-            429 => (HttpStatusCode)429,
+            429 or 1008 or 1009 or 1010 or 1011 or 1022 => (HttpStatusCode)429,
             500 => HttpStatusCode.InternalServerError,
             502 => HttpStatusCode.BadGateway,
             503 => HttpStatusCode.ServiceUnavailable,
@@ -391,8 +379,11 @@ namespace CoinMarketCapDotNet.Api
         public KeyEndpoint Key { get; } // Instance of Key class
         public ContentEndpoint Content { get; } // Instance of Content class
         public CommunityEndpoint Community { get; } // Instance of Community class
+        public RealWorldAssetsEndpoint RealWorldAssets { get; } // Instance of RealWorldAssets class
+        public DerivativesEndpoint Derivatives { get; } // Instance of Derivatives class
+        public CmcAiEndpoint CmcAi { get; } // Instance of CmcAi class
 
-        public class CryptocurrencyEndpoint
+        public partial class CryptocurrencyEndpoint
         {
             private readonly CoinMarketCapAPI coinMarketCapAPI;
 
@@ -707,6 +698,7 @@ namespace CoinMarketCapDotNet.Api
             /// Plan credit use: 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per convert option beyond the first.
             /// CMC equivalent pages: Our latest cryptocurrency listing and ranking pages like coinmarketcap.com/all/views/all/, coinmarketcap.com/tokens/, coinmarketcap.com/gainers-losers/, coinmarketcap.com/new/.
             /// </remarks>
+            [Obsolete("CoinMarketCap has deprecated /v1/cryptocurrency/listings/latest. Use GetListingLatestV3Async instead.")]
             public async Task<Response<List<LatestData>>> GetListingLatestAsync
                 (
                     int start = 1,
@@ -1273,6 +1265,7 @@ namespace CoinMarketCapDotNet.Api
             /// Plan credit use: 1 call credit per 100 OHLCV data points returned (rounded up) and 1 call credit per convert option beyond the first.
             /// CMC equivalent pages: Our historical cryptocurrency data pages like coinmarketcap.com/currencies/bitcoin/historical-data/.
             /// </remarks>
+            [Obsolete("CoinMarketCap has deprecated /v2/cryptocurrency/ohlcv/historical. Use GetOHLCVHistoricalV5Async instead.")]
             public async Task<Response<List<List<OHLCVHistoricalData>>>> GetOHCLVHistoricalAsync
                 (
                 string id = "",
@@ -1412,6 +1405,7 @@ namespace CoinMarketCapDotNet.Api
             /// Plan credit use: 1 call credit per 100 historical data points returned (rounded up) and 1 call credit per convert option beyond the first.
             /// CMC equivalent pages: Our historical cryptocurrency charts like coinmarketcap.com/currencies/bitcoin/#charts.
             /// </remarks>
+            [Obsolete("CoinMarketCap has deprecated /v2/cryptocurrency/quotes/historical. Use GetQuotesHistoricalV3Async instead.")]
             public async Task<Response<List<QuotesHistoricalData>>> GetQuotesHistoricalV2Async
                 (
                 string id = "",
@@ -1486,6 +1480,7 @@ namespace CoinMarketCapDotNet.Api
             /// Plan credit use: 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per convert option beyond the first.
             /// CMC equivalent pages: Latest market data pages for specific cryptocurrencies like coinmarketcap.com/currencies/bitcoin/.
             /// </remarks>
+            [Obsolete("CoinMarketCap has deprecated /v2/cryptocurrency/quotes/latest. Use GetQuotesLatestV3Async instead.")]
             public async Task<Response<List<List<QuotesLatestData>>>> GetQuotesLatestAsync(string id = "", string slug = "", string symbol = "", string convert = "", string convertId = "", string aux = "", bool skipInvalid = true, CancellationToken cancellationToken = default)
             {
                 if (string.IsNullOrWhiteSpace(id) && string.IsNullOrWhiteSpace(symbol) && string.IsNullOrWhiteSpace(slug))
@@ -2178,7 +2173,7 @@ namespace CoinMarketCapDotNet.Api
 
 
         }
-        public class GlobalMetricsEndpoint
+        public partial class GlobalMetricsEndpoint
         {
             private readonly CoinMarketCapAPI coinMarketCapAPI;
 
@@ -2296,7 +2291,7 @@ namespace CoinMarketCapDotNet.Api
 
             }
         }
-        public class ToolsEndpoint
+        public partial class ToolsEndpoint
         {
             private readonly CoinMarketCapAPI coinMarketCapAPI;
 
@@ -2702,535 +2697,5 @@ namespace CoinMarketCapDotNet.Api
             }
 
         }
-
-        public class DexEndpoint
-        {
-            private readonly CoinMarketCapAPI coinMarketCapAPI;
-
-            public DexEndpoint(CoinMarketCapAPI coinMarketCapAPI)
-            {
-                this.coinMarketCapAPI = coinMarketCapAPI;
-                Token = new TokenSubEndpoint(coinMarketCapAPI);
-                Pairs = new PairsSubEndpoint(coinMarketCapAPI);
-                Platform = new PlatformSubEndpoint(coinMarketCapAPI);
-                Kline = new KlineSubEndpoint(coinMarketCapAPI);
-                Holders = new HoldersSubEndpoint(coinMarketCapAPI);
-            }
-
-            public TokenSubEndpoint Token { get; }
-            public PairsSubEndpoint Pairs { get; }
-            public PlatformSubEndpoint Platform { get; }
-            public KlineSubEndpoint Kline { get; }
-            public HoldersSubEndpoint Holders { get; }
-
-            public class TokenSubEndpoint
-            {
-                private readonly CoinMarketCapAPI coinMarketCapAPI;
-
-                public TokenSubEndpoint(CoinMarketCapAPI coinMarketCapAPI)
-                {
-                    this.coinMarketCapAPI = coinMarketCapAPI;
-                }
-
-                /// <summary>
-                /// Retrieves trending DEX tokens, optionally filtered by network and other criteria.
-                /// </summary>
-                /// <param name="networkSlug">Optional blockchain network slug (e.g. "ethereum", "solana").</param>
-                /// <param name="limit">Optional max number of results.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexTrendingTokenData>> GetTrendingAsync(string? networkSlug = null, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    var body = new
-                    {
-                        network_slug = networkSlug,
-                        limit
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexTrendingTokenData>>(Endpoints.Dex.Token.TrendingList, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Queries multiple DEX tokens by their addresses in a single request.
-                /// </summary>
-                /// <param name="addresses">Token contract addresses to query.</param>
-                /// <param name="networkSlug">Optional blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexBatchQueryTokenData>> BatchQueryAsync(IEnumerable<string> addresses, string? networkSlug = null, CancellationToken cancellationToken = default)
-                {
-                    var body = new
-                    {
-                        addresses = addresses,
-                        network_slug = networkSlug
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexBatchQueryTokenData>>(Endpoints.Dex.Token.BatchQuery, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Queries current prices for multiple DEX tokens in one request.
-                /// </summary>
-                /// <param name="addresses">Token contract addresses to price.</param>
-                /// <param name="networkSlug">Optional blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexBatchPriceTokenData>> BatchPriceAsync(IEnumerable<string> addresses, string? networkSlug = null, CancellationToken cancellationToken = default)
-                {
-                    var body = new
-                    {
-                        addresses = addresses,
-                        network_slug = networkSlug
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexBatchPriceTokenData>>(Endpoints.Dex.Token.BatchPrice, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves newly launched DEX tokens.
-                /// </summary>
-                /// <param name="networkSlug">Optional blockchain network slug.</param>
-                /// <param name="limit">Optional max number of results.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexNewTokenData>> GetNewListAsync(string? networkSlug = null, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    var body = new
-                    {
-                        network_slug = networkSlug,
-                        limit
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexNewTokenData>>(Endpoints.Dex.Token.NewList, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves DEX meme tokens.
-                /// </summary>
-                /// <param name="networkSlug">Optional blockchain network slug.</param>
-                /// <param name="limit">Optional max number of results.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexMemeTokenData>> GetMemeListAsync(string? networkSlug = null, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    var body = new
-                    {
-                        network_slug = networkSlug,
-                        limit
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexMemeTokenData>>(Endpoints.Dex.Token.MemeList, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves top DEX gainers and losers.
-                /// </summary>
-                /// <param name="networkSlug">Optional blockchain network slug.</param>
-                /// <param name="limit">Optional max number of results.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexGainerLoserTokenData>> GetGainerLoserAsync(string? networkSlug = null, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    var body = new
-                    {
-                        network_slug = networkSlug,
-                        limit
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexGainerLoserTokenData>>(Endpoints.Dex.Token.GainerLoserList, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves detailed information for a specific DEX token by address.
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug (e.g. "ethereum", "bsc").</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexTokenDetailData>> GetTokenAsync(string address, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Token.Detail}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<Response<DexTokenDetailData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves the current price of a DEX token.
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexTokenPriceData>> GetPriceAsync(string address, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Token.Price}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<Response<DexTokenPriceData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves all liquidity pools for a given DEX token.
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexTokenPoolData>> GetPoolsAsync(string address, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Token.Pools}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexTokenPoolData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves the current liquidity snapshot for a DEX token.
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexTokenLiquidityData>> GetLiquidityAsync(string address, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Token.Liquidity}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<Response<DexTokenLiquidityData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves recent swap/trade transactions for a DEX token.
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="limit">Optional max number of transactions to return.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexTokenTransactionData>> GetTransactionsAsync(string address, string networkSlug, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    if (limit.HasValue) qs += $"&limit={limit.Value}";
-                    var endpoint = $"{Endpoints.Dex.Token.Transactions}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexTokenTransactionData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves a security audit summary for a DEX token (honeypot detection, taxes, etc.).
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexTokenSecurityData>> GetSecurityAsync(string address, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Token.Security}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<Response<DexTokenSecurityData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Searches for DEX tokens by keyword (name, symbol, or address).
-                /// </summary>
-                /// <param name="keyword">Search query.</param>
-                /// <param name="networkSlug">Optional blockchain network slug to scope the search.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexTokenSearchData>> SearchAsync(string keyword, string? networkSlug = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(keyword))
-                        throw new ArgumentException("'keyword' must be provided.");
-                    var qs = $"keyword={Uri.EscapeDataString(keyword)}";
-                    if (!string.IsNullOrWhiteSpace(networkSlug)) qs += $"&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Token.Search}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexTokenSearchData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves liquidity change history for a DEX token.
-                /// </summary>
-                /// <param name="address">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="limit">Optional max number of data points to return.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexTokenLiquidityChangeData>> GetLiquidityChangeAsync(string address, string networkSlug, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    if (limit.HasValue) qs += $"&limit={limit.Value}";
-                    var endpoint = $"{Endpoints.Dex.Token.LiquidityChange}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexTokenLiquidityChangeData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-            }
-
-            public class PairsSubEndpoint
-            {
-                private readonly CoinMarketCapAPI coinMarketCapAPI;
-                public PairsSubEndpoint(CoinMarketCapAPI coinMarketCapAPI)
-                {
-                    this.coinMarketCapAPI = coinMarketCapAPI;
-                }
-
-                /// <summary>
-                /// Retrieves the latest active DEX spot pairs on a specific DEX. The API requires either
-                /// <paramref name="dexId"/> or <paramref name="dexSlug"/> — passing only
-                /// <paramref name="networkSlug"/> will be rejected with HTTP 400.
-                /// </summary>
-                /// <param name="dexId">CMC DEX id (e.g. <c>"1348"</c> for Uniswap V3). Required if <paramref name="dexSlug"/> is not set.</param>
-                /// <param name="dexSlug">CMC DEX slug (e.g. <c>"uniswap-v3"</c>). Required if <paramref name="dexId"/> is not set.</param>
-                /// <param name="networkSlug">Optional blockchain network slug to narrow results (e.g. <c>"ethereum"</c>).</param>
-                /// <param name="limit">Optional max number of results.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexSpotPairData>> GetSpotPairsLatestAsync(string? dexId = null, string? dexSlug = null, string? networkSlug = null, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(dexId) && string.IsNullOrWhiteSpace(dexSlug))
-                        throw new ArgumentException("Either 'dexId' or 'dexSlug' must be provided.");
-
-                    var qs = new System.Text.StringBuilder();
-                    if (!string.IsNullOrWhiteSpace(dexId)) qs.Append($"dex_id={Uri.EscapeDataString(dexId!)}");
-                    if (!string.IsNullOrWhiteSpace(dexSlug))
-                    {
-                        if (qs.Length > 0) qs.Append('&');
-                        qs.Append($"dex_slug={Uri.EscapeDataString(dexSlug!)}");
-                    }
-                    if (!string.IsNullOrWhiteSpace(networkSlug))
-                    {
-                        if (qs.Length > 0) qs.Append('&');
-                        qs.Append($"network_slug={Uri.EscapeDataString(networkSlug!)}");
-                    }
-                    if (limit.HasValue)
-                    {
-                        if (qs.Length > 0) qs.Append('&');
-                        qs.Append($"limit={limit.Value}");
-                    }
-                    var endpoint = $"{Endpoints.Dex.Pairs.SpotPairsLatest}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexSpotPairData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves the latest market quotes for a DEX trading pair by its contract address.
-                /// </summary>
-                /// <param name="contractAddress">Pair contract address on the target network. CMC expects lowercase hex.</param>
-                /// <param name="networkSlug">Blockchain network slug (e.g. <c>"ethereum"</c>).</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexPairQuoteData>> GetQuotesLatestAsync(string contractAddress, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(contractAddress))
-                        throw new ArgumentException("'contractAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"contract_address={Uri.EscapeDataString(contractAddress)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Pairs.QuotesLatest}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexPairQuoteData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-            }
-
-            public class PlatformSubEndpoint
-            {
-                private readonly CoinMarketCapAPI coinMarketCapAPI;
-                public PlatformSubEndpoint(CoinMarketCapAPI coinMarketCapAPI)
-                {
-                    this.coinMarketCapAPI = coinMarketCapAPI;
-                }
-
-                /// <summary>
-                /// Retrieves the list of all DEX-supported blockchain platforms.
-                /// </summary>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexPlatformListData>> GetListAsync(CancellationToken cancellationToken = default)
-                {
-                    var endpoint = Endpoints.Dex.Platform.List;
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexPlatformListData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves detailed metadata for a specific DEX platform (chain).
-                /// </summary>
-                /// <param name="networkSlug">Blockchain network slug (e.g. "ethereum", "bsc").</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexPlatformDetailData>> GetDetailAsync(string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Platform.Detail}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<Response<DexPlatformDetailData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-            }
-
-            public class KlineSubEndpoint
-            {
-                private readonly CoinMarketCapAPI coinMarketCapAPI;
-                public KlineSubEndpoint(CoinMarketCapAPI coinMarketCapAPI)
-                {
-                    this.coinMarketCapAPI = coinMarketCapAPI;
-                }
-
-                /// <summary>
-                /// Retrieves K-line price points (timestamp + price + volume) for a DEX token or pool address.
-                /// </summary>
-                /// <param name="address">Token or pool contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="interval">Time interval between data points (e.g. "1m", "5m", "1h", "1d").</param>
-                /// <param name="limit">Optional max number of points to return.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexKlinePointData>> GetPointsAsync(string address, string networkSlug, string interval, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    if (string.IsNullOrWhiteSpace(interval))
-                        throw new ArgumentException("'interval' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}&interval={Uri.EscapeDataString(interval)}";
-                    if (limit.HasValue) qs += $"&limit={limit.Value}";
-                    var endpoint = $"{Endpoints.Dex.Kline.Points}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexKlinePointData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves K-line OHLCV candles + trader count for a DEX token or pool address.
-                /// </summary>
-                /// <param name="address">Token or pool contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="interval">Time interval between candles (e.g. "1m", "5m", "1h", "1d").</param>
-                /// <param name="limit">Optional max number of candles to return.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexKlineCandleData>> GetCandlesAsync(string address, string networkSlug, string interval, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(address))
-                        throw new ArgumentException("'address' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    if (string.IsNullOrWhiteSpace(interval))
-                        throw new ArgumentException("'interval' must be provided.");
-                    var qs = $"address={Uri.EscapeDataString(address)}&network_slug={Uri.EscapeDataString(networkSlug)}&interval={Uri.EscapeDataString(interval)}";
-                    if (limit.HasValue) qs += $"&limit={limit.Value}";
-                    var endpoint = $"{Endpoints.Dex.Kline.Candles}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexKlineCandleData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-            }
-
-            public class HoldersSubEndpoint
-            {
-                private readonly CoinMarketCapAPI coinMarketCapAPI;
-                public HoldersSubEndpoint(CoinMarketCapAPI coinMarketCapAPI)
-                {
-                    this.coinMarketCapAPI = coinMarketCapAPI;
-                }
-
-                /// <summary>
-                /// Retrieves a paginated list of holders for a DEX token with classification, balance, P/L.
-                /// </summary>
-                /// <param name="tokenAddress">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="limit">Optional max number of holders to return.</param>
-                /// <param name="sortField">Optional field to sort by (e.g. "balance_usd", "holding_ratio").</param>
-                /// <param name="sortDirection">Optional sort direction ("asc" or "desc").</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexHolderListData>> GetListAsync(string tokenAddress, string networkSlug, int? limit = null, string? sortField = null, string? sortDirection = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(tokenAddress))
-                        throw new ArgumentException("'tokenAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var body = new
-                    {
-                        token_address = tokenAddress,
-                        network_slug = networkSlug,
-                        limit,
-                        sort_field = sortField,
-                        sort_direction = sortDirection
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<ResponseList<DexHolderListData>>(Endpoints.Dex.Holders.List, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves detailed information for a specific wallet holding a DEX token.
-                /// </summary>
-                /// <param name="tokenAddress">Token contract address.</param>
-                /// <param name="walletAddress">Wallet address of the holder.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexHolderDetailData>> GetDetailAsync(string tokenAddress, string walletAddress, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(tokenAddress))
-                        throw new ArgumentException("'tokenAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(walletAddress))
-                        throw new ArgumentException("'walletAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var body = new
-                    {
-                        token_address = tokenAddress,
-                        wallet_address = walletAddress,
-                        network_slug = networkSlug
-                    };
-                    return await coinMarketCapAPI.PostDataAsync<Response<DexHolderDetailData>>(Endpoints.Dex.Holders.Detail, body, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves holder metrics trend over time (holder count, top-N holding ratios).
-                /// </summary>
-                /// <param name="tokenAddress">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="interval">Time interval between points (e.g. "1h", "1d").</param>
-                /// <param name="limit">Optional max number of points to return.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexHoldersTrendData>> GetTrendListAsync(string tokenAddress, string networkSlug, string interval, int? limit = null, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(tokenAddress))
-                        throw new ArgumentException("'tokenAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    if (string.IsNullOrWhiteSpace(interval))
-                        throw new ArgumentException("'interval' must be provided.");
-                    var qs = $"token_address={Uri.EscapeDataString(tokenAddress)}&network_slug={Uri.EscapeDataString(networkSlug)}&interval={Uri.EscapeDataString(interval)}";
-                    if (limit.HasValue) qs += $"&limit={limit.Value}";
-                    var endpoint = $"{Endpoints.Dex.Holders.TrendList}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexHoldersTrendData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves holder counts grouped by wallet classification tags (whale, KOL, smart money, bot, etc.).
-                /// </summary>
-                /// <param name="tokenAddress">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<ResponseList<DexHoldersTagCountData>> GetTagCountAsync(string tokenAddress, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(tokenAddress))
-                        throw new ArgumentException("'tokenAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"token_address={Uri.EscapeDataString(tokenAddress)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Holders.TagCount}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<ResponseList<DexHoldersTagCountData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-
-                /// <summary>
-                /// Retrieves the total number of holders for a DEX token.
-                /// </summary>
-                /// <param name="tokenAddress">Token contract address.</param>
-                /// <param name="networkSlug">Blockchain network slug.</param>
-                /// <param name="cancellationToken">Cancellation token.</param>
-                public async Task<Response<DexHoldersCountData>> GetCountAsync(string tokenAddress, string networkSlug, CancellationToken cancellationToken = default)
-                {
-                    if (string.IsNullOrWhiteSpace(tokenAddress))
-                        throw new ArgumentException("'tokenAddress' must be provided.");
-                    if (string.IsNullOrWhiteSpace(networkSlug))
-                        throw new ArgumentException("'networkSlug' must be provided.");
-                    var qs = $"token_address={Uri.EscapeDataString(tokenAddress)}&network_slug={Uri.EscapeDataString(networkSlug)}";
-                    var endpoint = $"{Endpoints.Dex.Holders.Count}?{qs}";
-                    return await coinMarketCapAPI.GetDataAsync<Response<DexHoldersCountData>>(endpoint, cancellationToken).ConfigureAwait(false);
-                }
-            }
-        }
     }
-
 }

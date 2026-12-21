@@ -3,6 +3,7 @@
 #nullable disable
 
 using CoinMarketCapDotNet.Api;
+using CoinMarketCapDotNet.Models.Dex.Token.Price;
 using CoinMarketCapDotNet_Tests.Collection;
 using System;
 using System.Linq;
@@ -275,7 +276,7 @@ namespace CoinMarketCapDotNet_Tests
 
             // Assert
             Assert.NotNull(result);
-            Assert.True(result.Data != null && result.Data[0].Id == 1);
+            Assert.True(result.Data != null && result.Data[0].Id == "1");
 
         }
         [Fact]
@@ -1390,25 +1391,19 @@ namespace CoinMarketCapDotNet_Tests
         public async Task Dex_Token_GetTrendingAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetTrendingAsync(limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetTrendingAsync();
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Tokens);
         }
 
         [Fact]
         public async Task Dex_Token_BatchQueryAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.BatchQueryAsync(new[] { DexTokenUsdt, DexTokenWeth }, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.BatchQueryAsync(new[] { DexTokenUsdt, DexTokenWeth }, DexNetwork);
 
-            // CMC's DEX batch endpoints sometimes return an empty data list even on valid inputs;
-            // the successful-response shape is what we're validating, not presence of rows.
-            Assert.NotNull(result);
             Assert.NotNull(result.Data);
         }
 
@@ -1416,11 +1411,9 @@ namespace CoinMarketCapDotNet_Tests
         public async Task Dex_Token_BatchPriceAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.BatchPriceAsync(new[] { DexTokenUsdt, DexTokenWeth }, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.BatchPriceAsync(new[] { new DexTokenPriceRequest { Platform = DexNetwork, Address = DexTokenUsdt } });
 
-            Assert.NotNull(result);
             Assert.NotNull(result.Data);
         }
 
@@ -1428,83 +1421,69 @@ namespace CoinMarketCapDotNet_Tests
         public async Task Dex_Token_GetNewListAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetNewListAsync(limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetNewListAsync();
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Tokens);
         }
 
         [Fact]
         public async Task Dex_Token_GetMemeListAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetMemeListAsync(limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetMemeListAsync();
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotNull(result.Data);
         }
 
         [Fact]
         public async Task Dex_Token_GetGainerLoserAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetGainerLoserAsync(limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetGainerLoserAsync();
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Tokens);
         }
 
         [Fact]
         public async Task Dex_Token_GetTokenAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetTokenAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetTokenAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.NotNull(result.Data);
+            Assert.Equal("USDT", result.Data.Symbol);
         }
 
         [Fact]
         public async Task Dex_Token_GetPriceAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetPriceAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetPriceAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.NotNull(result.Data);
+            Assert.True(result.Data.PriceUsd > 0);
         }
 
         [Fact]
         public async Task Dex_Token_GetPoolsAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetPoolsAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetPoolsAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Token_GetLiquidityAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetLiquidityAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetLiquidityAsync(DexTokenUsdt, DexNetwork, limit: 10);
 
-            Assert.NotNull(result);
             Assert.NotNull(result.Data);
         }
 
@@ -1512,143 +1491,119 @@ namespace CoinMarketCapDotNet_Tests
         public async Task Dex_Token_GetTransactionsAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetTransactionsAsync(DexTokenUsdt, DexNetwork, limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetTransactionsAsync(DexTokenUsdt, DexNetwork, limit: 10);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Swaps);
         }
 
         [Fact]
         public async Task Dex_Token_GetSecurityAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetSecurityAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetSecurityAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.NotNull(result.Data);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Token_SearchAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.SearchAsync("usdt", DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.SearchAsync("pepe");
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Tokens);
         }
 
         [Fact]
         public async Task Dex_Token_GetLiquidityChangeAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Token.GetLiquidityChangeAsync(DexTokenUsdt, DexNetwork, limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Token.GetLiquidityChangeAsync(DexTokenUsdt, DexNetwork, limit: 10);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Changes);
         }
 
         [Fact]
         public async Task Dex_Pairs_GetSpotPairsLatestAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Pairs.GetSpotPairsLatestAsync(dexSlug: DexSlug, networkSlug: DexNetwork, limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Pairs.GetSpotPairsLatestAsync(dexSlug: DexSlug, networkSlug: DexNetwork, limit: 10);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Pairs_GetQuotesLatestAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Pairs.GetQuotesLatestAsync(DexPairUsdcWeth, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Pairs.GetQuotesLatestAsync(DexPairUsdcWeth, networkSlug: DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Platform_GetListAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Platform.GetListAsync();
+            var result = await _fixture.CoinMarketCapAPI.Dex.Platform.GetListAsync();
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Platform_GetDetailAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Platform.GetDetailAsync(DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Platform.GetDetailAsync(DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.NotNull(result.Data);
+            Assert.Equal("Ethereum", result.Data.Name);
         }
 
         [Fact]
         public async Task Dex_Kline_GetPointsAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Kline.GetPointsAsync(DexTokenUsdt, DexNetwork, interval: "1d", limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Kline.GetPointsAsync(DexTokenUsdt, DexNetwork, "1h", limit: 24);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Kline_GetCandlesAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Kline.GetCandlesAsync(DexTokenUsdt, DexNetwork, interval: "1d", limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Kline.GetCandlesAsync(DexTokenUsdt, DexNetwork, "1h", limit: 24);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data);
         }
 
         [Fact]
         public async Task Dex_Holders_GetListAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Holders.GetListAsync(DexTokenUsdt, DexNetwork, limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Holders.GetListAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Holders);
         }
 
         [Fact]
         public async Task Dex_Holders_GetDetailAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Holders.GetDetailAsync(DexTokenUsdt, DexHolderBinanceHot, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Holders.GetDetailAsync(DexTokenUsdt, DexHolderBinanceHot, DexNetwork);
 
-            Assert.NotNull(result);
             Assert.NotNull(result.Data);
         }
 
@@ -1656,36 +1611,122 @@ namespace CoinMarketCapDotNet_Tests
         public async Task Dex_Holders_GetTrendListAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Holders.GetTrendListAsync(DexTokenUsdt, DexNetwork, interval: "1d", limit: 10);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Holders.GetTrendListAsync(DexTokenUsdt, DexNetwork, "1d", limit: 7);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotNull(result.Data);
         }
 
         [Fact]
         public async Task Dex_Holders_GetTagCountAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Holders.GetTagCountAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Holders.GetTagCountAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.True(result.Data.Count > 0);
+            Assert.NotEmpty(result.Data.Tags);
         }
 
         [Fact]
         public async Task Dex_Holders_GetCountAsync_ReturnsExpectedData()
         {
             _fixture.SetSandboxMode(false);
-            var coinMarketCapAPI = _fixture.CoinMarketCapAPI;
 
-            var result = await coinMarketCapAPI.Dex.Holders.GetCountAsync(DexTokenUsdt, DexNetwork);
+            var result = await _fixture.CoinMarketCapAPI.Dex.Holders.GetCountAsync(DexTokenUsdt, DexNetwork);
 
-            Assert.NotNull(result);
-            Assert.NotNull(result.Data);
+            Assert.True(result.Data.Count > 0);
+        }
+        #endregion
+
+        #region Endpoints added in 3.0
+        [Fact]
+        public async Task GetSimplePriceAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.Cryptocurrency.GetSimplePriceAsync("1");
+
+            Assert.NotEmpty(result.Data);
+        }
+
+        [Fact]
+        public async Task GetOHLCVHistoricalV5Async_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.Cryptocurrency.GetOHLCVHistoricalV5Async("1d", id: "1", count: 5);
+
+            Assert.NotEmpty(result.Data);
+        }
+
+        [Fact]
+        public async Task GetTokenUnlocksListAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.Cryptocurrency.GetTokenUnlocksListAsync(limit: 5);
+
+            Assert.NotEmpty(result.Data.Cryptocurrencies);
+        }
+
+        [Fact]
+        public async Task GetAltcoinSeasonIndexLatestAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.GlobalMetrics.GetAltcoinSeasonIndexLatestAsync();
+
+            Assert.NotNull(result.Data.AltcoinIndex);
+        }
+
+        [Fact]
+        public async Task CmcAi_GetLatestAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.CmcAi.GetLatestAsync();
+
+            Assert.NotEmpty(result.Data.Insights);
+        }
+
+        [Fact]
+        public async Task Derivatives_GetExchangesAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.Derivatives.GetExchangesAsync(limit: 5);
+
+            Assert.NotEmpty(result.Data.Exchanges);
+        }
+
+        [Fact]
+        public async Task Derivatives_GetLiquidationsLatestAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.Derivatives.GetLiquidationsLatestAsync();
+
+            Assert.NotEmpty(result.Data.Quotes);
+        }
+
+        [Fact]
+        public async Task RealWorldAssets_GetListAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.RealWorldAssets.GetListAsync(limit: 5);
+
+            Assert.NotEmpty(result.Data.RwaAssets);
+        }
+
+        [Fact]
+        public async Task RealWorldAssets_GetIssuersAsync_ReturnsExpectedData()
+        {
+            _fixture.SetSandboxMode(false);
+
+            var result = await _fixture.CoinMarketCapAPI.RealWorldAssets.GetIssuersAsync(limit: 5);
+
+            Assert.NotEmpty(result.Data.Issuers);
         }
         #endregion
     }

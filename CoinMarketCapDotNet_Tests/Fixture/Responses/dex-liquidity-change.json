@@ -1,0 +1,50 @@
+{
+ "data": {
+  "lastId": "AVd6RTNPVGM0T0RjME9ETXdNREFzTWpZMk9ERXpOalVzTVRjNExEY3dOeXczTXpBeE5UQXdORFk1TVYwPQ==",
+  "lcs": [
+   {
+    "ts": "1797887579000",
+    "tp": "add",
+    "f": "0xf4fd2e6c5b60c5b365cd1b96dd6245e6d60414c2",
+    "t0a": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "t1a": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "t0s": "USDT",
+    "t1s": "WETH",
+    "a0": 20571.173095,
+    "a1": 13.284011822626816,
+    "tu": 40076.446963986,
+    "m": "0x5ef7146a88d32c6d48a9af6542164ebaed3c368a",
+    "txn": "0xea643448747156d79666b4f1d046546bd8232b03feb2dc47d01cb98f82ea7ee3",
+    "h": "26681373",
+    "txId": "159",
+    "lgid": "294"
+   },
+   {
+    "ts": "1797887579000",
+    "tp": "remove",
+    "f": "0xf4fd2e6c5b60c5b365cd1b96dd6245e6d60414c2",
+    "t0a": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "t1a": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "t0s": "USDT",
+    "t1s": "WETH",
+    "a0": -40175.731225,
+    "a1": 0,
+    "tu": -40071.72778810652,
+    "m": "0x5ef7146a88d32c6d48a9af6542164ebaed3c368a",
+    "txn": "0xea643448747156d79666b4f1d046546bd8232b03feb2dc47d01cb98f82ea7ee3",
+    "h": "26681373",
+    "txId": "159",
+    "lgid": "261"
+   }
+  ],
+  "tlu": 310171926.3906426,
+  "lpc": "10"
+ },
+ "status": {
+  "timestamp": "2026-12-21T21:18:04.226Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 225,
+  "credit_count": 1
+ }
+}

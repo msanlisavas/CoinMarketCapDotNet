@@ -1,0 +1,67 @@
+{
+ "data": [
+  {
+   "addr": "0x147d15e009a63ebed5196ea029679329204f98fd",
+   "v24": "2181376.073486794270611519",
+   "pubAt": "1720250075000",
+   "t0": {
+    "addr": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/2396.png",
+    "n": "Wrapped Ether",
+    "sym": "WETH",
+    "liq": "18444.911557946869232509",
+    "liqUsd": "27154607.905020850967541662"
+   },
+   "t1": {
+    "addr": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+    "n": "Tether USD",
+    "sym": "USDT",
+    "liq": "27181938.498252",
+    "liqUsd": "27073144.452262047305687991"
+   },
+   "bidx": 0,
+   "exid": 32396,
+   "exn": "Ring Exchange (Ethereum)",
+   "liqUsd": "54227752.357282898273229652",
+   "fa": "0xeb2a625b704d73e82946d8d026e1f588eed06416",
+   "top": true,
+   "mi": false
+  },
+  {
+   "addr": "0x3b1b1f2e775a6db1664f8e7d59ad568605ea2406312c11aef03146c0cf89d5b9",
+   "v24": "137795931.495966499416128159",
+   "pubAt": "1768358735000",
+   "t0": {
+    "addr": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+    "n": "Tether USD",
+    "sym": "USDT",
+    "liq": "29936469.612926",
+    "liqUsd": "29902848.829965178007369077"
+   },
+   "t1": {
+    "addr": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+    "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/33039.png",
+    "n": "USDS Stablecoin",
+    "sym": "USDS",
+    "liq": "20195829.694835877458697817",
+    "liqUsd": "20191458.011884290088986395"
+   },
+   "bidx": 1,
+   "exid": 11955,
+   "exn": "Uniswap v4 (Ethereum)",
+   "liqUsd": "50094306.841849468096355471",
+   "fa": "0x000000000004444c5dc75cb358380d2e3de08a90",
+   "top": true,
+   "mi": false
+  }
+ ],
+ "status": {
+  "timestamp": "2026-12-21T21:18:03.606Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 182,
+  "credit_count": 1
+ }
+}

@@ -31,5 +31,11 @@ namespace CoinMarketCapDotNet.Models.Content.Latest
         public DateTime? ReleasedAt { get; set; }
         [JsonPropertyName("assets")]
         public List<ContentAssetsData> Assets { get; set; } = new List<ContentAssetsData>();
+
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+
+        [JsonPropertyName("news_type")]
+        public string? NewsType { get; set; }
     }
 }
