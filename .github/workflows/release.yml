@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: Production
     permissions:
-      contents: write
+      contents: write   # create the GitHub Release
+      id-token: write   # request the OIDC token for NuGet trusted publishing
 
     steps:
       - name: Checkout
@@ -47,14 +48,22 @@ jobs:
       - name: Pack
         run: dotnet pack CoinMarketCapDotNet/CoinMarketCapDotNet.csproj -c Release --no-build -o ./artifacts
 
+      # Trusted publishing: nuget.org exchanges the OIDC token for an API key that lives one hour.
+      # The policy on nuget.org names this repository, this file (release.yml) and the Production environment.
+      - name: Log in to NuGet
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: msanlisavas
+
       - name: Push to NuGet
         run: |
           dotnet nuget push ./artifacts/*.nupkg \
-            --api-key "${{ secrets.NUGET_API_KEY }}" \
+            --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
           dotnet nuget push ./artifacts/*.snupkg \
-            --api-key "${{ secrets.NUGET_API_KEY }}" \
+            --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
 
